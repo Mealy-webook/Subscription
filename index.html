@@ -19,7 +19,7 @@
   --text-3:#71717a;
   --brand:#ff2c79;
   --green:#4ade80;
-  --gold:#ffd60a;
+  --gold:#ffe000;
   --border-1:rgba(255,255,255,.10);
   --border-2:rgba(255,255,255,.05);
   --r-card:24px;
@@ -943,7 +943,7 @@ const ICONS = {
 function icon(name, cls){
   return '<svg class="'+(cls||'')+'" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'+ICONS[name]+'</svg>';
 }
-const star = (s,cls)=>'<svg class="'+(cls||'')+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 14.9 8.6l6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.8 3-1-6.4L.6 9.5l6.4-.9L12 2.6Z"/></svg>';
+const star = (s,cls)=>'<svg class="'+(cls||'')+'" width="'+s+'" height="'+Math.round(s*0.951)+'" viewBox="0 0 22.4868 21.3862" fill="currentColor" aria-hidden="true"><path d="M14.6483 7.13556L11.2434 0L7.8385 7.13556L0 8.16882L5.73414 13.6121L4.2946 21.3862L11.2434 17.6148L18.1922 21.3862L16.7527 13.6121L22.4868 8.16882L14.6483 7.13556Z"/></svg>';
 const riyal = (cls)=>'<img class="riyal '+(cls||'')+'" src="assets/riyal.svg" alt="SAR" />';
 
 /* ---------- plans data (annual billing shown by default, per design) ---------- */
@@ -1115,7 +1115,7 @@ const ROWS = [
 
 /* ---------- stars ---------- */
 document.getElementById('starRamp').innerHTML =
-  star(13,'dim')+star(17)+star(23)+star(17)+star(13,'dim');
+  star(15,'dim')+star(22)+star(30)+star(22)+star(15,'dim');
 document.querySelectorAll('.stars').forEach(el=>{
   el.innerHTML = star(15).repeat(+el.dataset.stars);
 });
