@@ -143,6 +143,10 @@ nav{
 }
 .hero .hero-rays canvas{width:100%;height:100%;display:block}
 .hero>*{position:relative}
+.hero-logo{
+  width:128px;height:128px;margin:0 auto 28px;
+  filter:drop-shadow(0 18px 44px rgba(255,44,121,.35));
+}
 .members-pill{
   display:inline-flex;align-items:center;gap:10px;
   background:rgba(255,255,255,.04);
@@ -180,39 +184,11 @@ nav{
   transition:transform .25s ease,box-shadow .25s ease;
 }
 .btn-hero-solid:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,255,255,.18)}
-/* bottom mark: glowing dome + dotted orbit + 3D badge, cropped by the hero edge */
+/* bottom mark: ambient sparkles anchored to the hero base */
 .hero-mark{
-  position:relative;width:100%;height:340px;margin-top:auto;
+  position:relative;width:100%;height:220px;margin-top:auto;
   pointer-events:none;
 }
-.hero-mark .dome{
-  position:absolute;left:50%;bottom:-470px;transform:translateX(-50%);
-  width:min(880px,120vw);height:min(880px,120vw);border-radius:50%;
-  background:radial-gradient(closest-side, rgba(255,44,100,.5), rgba(255,44,100,.16) 52%, transparent 72%);
-  filter:blur(6px);
-  animation:dome-breathe 7s ease-in-out infinite;
-}
-@keyframes dome-breathe{
-  0%,100%{transform:translateX(-50%) scale(1);opacity:1}
-  50%{transform:translateX(-50%) scale(1.05);opacity:.82}
-}
-.hero-mark .orbit{
-  position:absolute;left:50%;bottom:-560px;transform:translateX(-50%);
-  width:min(1060px,140vw);height:min(1060px,140vw);border-radius:50%;
-  border:1px solid rgba(255,255,255,.10);
-  animation:orbit-spin 90s linear infinite;
-}
-@keyframes orbit-spin{
-  from{transform:translateX(-50%) rotate(0deg)}
-  to{transform:translateX(-50%) rotate(360deg)}
-}
-.hero-mark .orbit i{
-  position:absolute;width:7px;height:7px;border-radius:50%;
-  background:#3d3d44;border:1px solid rgba(255,255,255,.25);
-}
-.hero-mark .orbit i:nth-child(1){top:11%;left:19%}
-.hero-mark .orbit i:nth-child(2){top:1.5%;left:46%}
-.hero-mark .orbit i:nth-child(3){top:8%;right:23%}
 .hero-mark .spark{
   --so:.65;
   position:absolute;width:3px;height:3px;border-radius:50%;
@@ -228,7 +204,7 @@ nav{
 .hero-mark .spark.s3{left:58%;bottom:60px;--so:.8;animation-duration:2.8s;animation-delay:-2s}
 .hero-mark .spark.s4{left:40%;bottom:40px;--so:.35;animation-duration:5.2s;animation-delay:-3s}
 @media (prefers-reduced-motion: reduce){
-  .hero-mark .dome,.hero-mark .orbit,.hero-mark .spark{animation:none}
+  .hero-mark .spark{animation:none}
 }
 .btn-brand{
   display:inline-flex;align-items:center;justify-content:center;
@@ -519,15 +495,56 @@ nav{
 .laurel-mid .small{font-size:12.5px;color:var(--text-2);margin-bottom:7px}
 .star-ramp{display:flex;align-items:center;justify-content:center;gap:4px}
 .star-ramp svg{color:var(--gold)}
-.star-ramp svg.dim{opacity:.4}
 .reviews h2{font-size:clamp(30px,5.6vw,44px)}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+/* auto-scrolling testimonial marquee (content duplicated once; loop = -50%) */
+.review-marquee{
+  overflow:hidden;text-align:left;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.review-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.review-marquee:hover .review-track{animation-play-state:paused}
+.review-track .review{width:min(420px,82vw);flex:0 0 auto;margin-right:16px}
+@media (prefers-reduced-motion: reduce){
+  .review-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .review-track > div[aria-hidden]{display:none!important}
+}
 .review{
   background:var(--surface);border-radius:20px;padding:26px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   display:flex;flex-direction:column;gap:16px;
 }
 .review .stars{display:flex;gap:4px;color:var(--gold)}
+/* animated reviews: stars pop in with spring ease once the marquee reveals */
+.review{will-change:transform;transition:transform .3s ease,box-shadow .3s ease}
+.review:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.review:nth-child(1){--sd:.35s}
+.review:nth-child(2){--sd:.55s}
+.review:nth-child(3){--sd:.75s}
+.review .stars svg{
+  opacity:0;transform:scale(.2) rotate(-40deg);
+  transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+.review-marquee.in .stars svg{opacity:1;transform:none}
+.review .stars svg:nth-child(1){transition-delay:var(--sd)}
+.review .stars svg:nth-child(2){transition-delay:calc(var(--sd) + .07s)}
+.review .stars svg:nth-child(3){transition-delay:calc(var(--sd) + .14s)}
+.review .stars svg:nth-child(4){transition-delay:calc(var(--sd) + .21s)}
+.review .stars svg:nth-child(5){transition-delay:calc(var(--sd) + .28s)}
+/* laurel star ramp pops in too (--so preserves the dimmed outer stars) */
+.star-ramp svg{--so:1;opacity:0;transform:scale(.2);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.star-ramp svg.dim{--so:.4}
+.laurel-box.in .star-ramp svg{opacity:var(--so);transform:none}
+.laurel-box .star-ramp svg:nth-child(1){transition-delay:.3s}
+.laurel-box .star-ramp svg:nth-child(2){transition-delay:.37s}
+.laurel-box .star-ramp svg:nth-child(3){transition-delay:.44s}
+.laurel-box .star-ramp svg:nth-child(4){transition-delay:.51s}
+.laurel-box .star-ramp svg:nth-child(5){transition-delay:.58s}
+@media (prefers-reduced-motion: reduce){
+  .review .stars svg,.star-ramp svg{opacity:1;transform:none;transition:none}
+  .star-ramp svg.dim{opacity:.4}
+  .review:hover{transform:none}
+}
 .review blockquote{font-size:16px;color:var(--text-1);line-height:1.55}
 .review .who{display:flex;align-items:center;gap:11px;margin-top:auto}
 .review .who img,.review .who .init{width:38px;height:38px;border-radius:50%;object-fit:cover}
@@ -653,6 +670,7 @@ footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
 <header class="hero">
   <div class="hero-rays" aria-hidden="true"></div>
 
+  <img class="hero-logo" src="assets/plus_badge.svg" alt="WBK Plus" data-reveal />
   <div class="members-pill" data-reveal>
     <span class="avs">
       <img src="assets/avatar1.jpg" alt="" /><img src="assets/avatar2.jpg" alt="" /><img src="assets/avatar3.jpg" alt="" />
@@ -666,8 +684,6 @@ footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
   </div>
 
   <div class="hero-mark" data-reveal aria-hidden="true">
-    <span class="orbit"><i></i><i></i><i></i></span>
-    <span class="dome"></span>
     <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
   </div>
 </header>
@@ -790,8 +806,9 @@ footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
     <h2 class="display">What members are saying</h2>
     <p class="sec-sub">Real members, real upgrades.</p>
   </div>
-  <div class="review-grid">
-    <article class="review" data-reveal>
+  <div class="review-marquee" data-reveal>
+    <div class="review-track">
+    <article class="review">
       <div class="stars" data-stars="5"></div>
       <blockquote>&ldquo;Priority booking gave me peace of mind during high-demand events.&rdquo;</blockquote>
       <div class="who">
@@ -799,7 +816,7 @@ footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
         <div><b>Omar K.</b><span>Gold member</span></div>
       </div>
     </article>
-    <article class="review" data-reveal>
+    <article class="review">
       <div class="stars" data-stars="5"></div>
       <blockquote>&ldquo;I got my tickets before the general sale even opened.&rdquo;</blockquote>
       <div class="who">
@@ -807,7 +824,7 @@ footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
         <div><b>Layla A.</b><span>Diamond member</span></div>
       </div>
     </article>
-    <article class="review" data-reveal>
+    <article class="review">
       <div class="stars" data-stars="5"></div>
       <blockquote>&ldquo;The resale limits paid for my membership in one weekend.&rdquo;</blockquote>
       <div class="who">
@@ -815,6 +832,7 @@ footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
         <div><b>Faisal T.</b><span>Black member</span></div>
       </div>
     </article>
+    </div>
   </div>
 </section>
 
@@ -1380,6 +1398,10 @@ void main(){
       ).join(' ');
     });
   }
+
+  // duplicate the review track once so the -50% marquee loop is seamless
+  const rTrack = document.querySelector('.review-track');
+  if(rTrack) rTrack.innerHTML += '<div style="display:contents" aria-hidden="true">' + rTrack.innerHTML + '</div>';
 
   if(!FINE) return; // touch devices: none of the pointer craft below
 
