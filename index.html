@@ -440,18 +440,40 @@ nav{
    reaches the header, sticky containment pushes it away and it disappears */
 .compare thead th{position:sticky;top:70px;z-index:5;background:var(--bg);padding-top:14px}
 .compare td.rowlbl{background:var(--bg)}
-/* narrow screens: table scrolls horizontally instead, with a pinned label column */
+/* narrow screens: table scrolls horizontally instead, with a pinned label column.
+   Side padding must be zero here — sticky cells pin to the scrollport edge, so any
+   section padding becomes a gutter that scrolled content bleeds through. */
 @media(max-width:1000px){
   .compare{
     overflow-x:auto;
+    padding-left:0;padding-right:0;
     scrollbar-width:thin;scrollbar-color:#3a3a40 transparent;
   }
   .compare::-webkit-scrollbar{height:8px}
   .compare::-webkit-scrollbar-track{background:transparent}
   .compare::-webkit-scrollbar-thumb{background:#3a3a40;border-radius:99px}
-  .compare thead th{position:static}
-  .compare thead th:first-child{position:sticky;left:0;z-index:3;background:var(--bg)}
-  .compare td.rowlbl{position:sticky;left:0;z-index:1}
+  .compare table{min-width:840px}
+  .compare thead th{position:static;padding-top:0}
+  /* opaque, full-width corner cell masks plan headers sliding beneath it
+     (top:auto — horizontal pin only; the inherited top:70px made it slide
+     down over the first body row) */
+  .compare thead th:first-child{
+    position:sticky;left:0;top:auto;z-index:4;background:var(--bg);
+    width:132px;min-width:132px;max-width:132px;
+  }
+  .compare td.rowlbl{
+    position:sticky;left:0;z-index:1;background:var(--bg);
+    width:132px;min-width:132px;max-width:132px;
+    font-size:13.5px;gap:7px;padding-left:16px;
+  }
+  .compare td{font-size:14px;padding:16px 8px}
+  .col-head img{width:52px;height:52px}
+  .col-head .pname{font-size:15.5px}
+  .col-head .pprice b{font-size:15px}
+  .col-head .btn-sub{max-width:118px;padding:9px;font-size:13px}
+  .btn-current{max-width:118px;padding:9px;font-size:13px}
+  .compare tbody tr:hover td{background:transparent}
+  .compare tbody tr:hover td.rowlbl{background:var(--bg)}
 }
 /* row-hover highlight */
 .compare tbody tr td{transition:background .2s}
