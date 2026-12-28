@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WBK+ — Choose a direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0b0b0e;--surface:#131316;--text-1:#e4e4e7;--text-2:#a1a1aa;--text-3:#71717a;--brand:#ff2c79}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text-1);font-family:'Figtree',system-ui,sans-serif;min-height:100vh;
+  display:flex;flex-direction:column;padding:clamp(32px,6vw,72px) clamp(16px,4vw,56px);gap:clamp(32px,5vw,56px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+header img{width:72px;height:72px;filter:drop-shadow(0 14px 34px rgba(255,44,121,.4))}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,96px);line-height:.9;letter-spacing:-.02em;margin-top:20px}
+h1 span{color:var(--brand)}
+header p{color:var(--text-2);max-width:44ch;font-size:16px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.grp{grid-column:1/-1;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-top:18px}
+a.card{position:relative;display:flex;flex-direction:column;gap:14px;min-height:300px;padding:28px;
+  border-radius:24px;background:linear-gradient(180deg,#19191d,#121215);color:inherit;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+a.card:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px rgba(255,44,121,.16)}
+a.card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.card h2{font-size:clamp(26px,2.6vw,36px);font-weight:900;text-transform:uppercase;line-height:1;color:#fff}
+.card p{color:var(--text-2);font-size:15.5px;line-height:1.55}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:auto;font-size:14px;color:var(--text-1)}
+.card li::before{content:"✦";color:var(--brand);font-size:10px;margin-right:9px;vertical-align:2px}
+.go{margin-top:18px;font-weight:700;font-size:15px;color:#fff;display:flex;align-items:center;gap:8px}
+.go i{font-style:normal;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+a.card:hover .go i{transform:translateX(6px)}
+footer{color:var(--text-3);font-size:13.5px;margin-top:auto}
+
+@media (prefers-reduced-motion: reduce){a.card,.go i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <img src="../assets/plus_badge.svg" alt="WBK+" />
+    <h1>Pick a<br /><span>direction</span></h1>
+  </div>
+  <p>v1 stays exactly as it is. A and B keep the brand palette, Figtree and the current copy; C–F take more liberties with type and copy, but every price and benefit is the real one. Open each on a laptop and scroll slowly.</p>
+</header>
+<div class="grid">
+  <span class="grp">Current</span>
+  <a class="card" href="../">
+    <span class="tag">Current</span>
+    <h2>v1 · Live version</h2>
+    <p>The Figma build as published, unchanged and tagged <code>v1-final</code> in git.</p>
+    <ul><li>Light rays hero, stacking deals</li><li>Logo and review marquees</li><li>Spotlight plans, pinned compare table</li></ul>
+    <span class="go">Open v1 <i>→</i></span>
+  </a>
+  <span class="grp">Same brand system</span>
+  <a class="card" href="a.html">
+    <span class="tag">Direction A</span>
+    <h2>Motion-first</h2>
+    <p>Same layouts and components as v1. The Awwwards feel comes from choreography and small rewards.</p>
+    <ul><li>Preloader that hands off into the hero intro</li><li>Smooth scroll, image unmasks, cards dealt in</li><li>Marquees react to scroll speed</li><li>Click the PLUS badge or Join WBK+ for crowns</li><li>Footer revealed from behind the page</li></ul>
+    <span class="go">Open A <i>→</i></span>
+  </a>
+  <a class="card" href="b.html">
+    <span class="tag">Direction B</span>
+    <h2>Editorial</h2>
+    <p>Same brand and content in new compositions. Bolder, but it adds layouts the Figma file doesn't have yet.</p>
+    <ul><li>Poster headline that splits apart on scroll</li><li>Perks as a pinned horizontal chapter</li><li>Deals in a sticky frame that swaps images</li><li>Reviews told one voice at a time</li><li>Kinetic "Extra discounts" headline</li></ul>
+    <span class="go">Open B <i>→</i></span>
+  </a>
+  <span class="grp">New concepts · type and copy free</span>
+  <a class="card" href="c.html">
+    <span class="tag">Direction C</span>
+    <h2>3D · Dimension</h2>
+    <p>The PLUS badge as a real 3D object, extruded from your SVG. It travels through the page as you scroll. Unbounded display type.</p>
+    <ul><li>Drag the badge to spin it</li><li>It flips, shrinks and moves with each section</li><li>Plan seals orbit it at pricing; hover a plan to light its seal</li><li>Glass cards over the scene</li></ul>
+    <span class="go">Open C <i>→</i></span>
+  </a>
+  <a class="card" href="d.html">
+    <span class="tag">Direction D</span>
+    <h2>Member pass</h2>
+    <p>The membership told as an event pass. Big Shoulders signage type with mono ticket data.</p>
+    <ul><li>Holographic pass that tilts and flips</li><li>Perk stubs you can punch</li><li>Pick a tier and the printer prints your pass</li><li>Boarding-pass deals, fine-print table</li></ul>
+    <span class="go">Open D <i>→</i></span>
+  </a>
+  <a class="card" href="e.html">
+    <span class="tag">Direction E</span>
+    <h2>Swiss minimal</h2>
+    <p>Restraint over spectacle: a light page, hard grid, square corners and one accent. The benefits are giant numbers.</p>
+    <ul><li>+10 · 48h · 5× count up as rows wipe in</li><li>Text-roll buttons, drawn underlines</li><li>Plan columns invert on hover</li><li>Almost no ambient motion</li></ul>
+    <span class="go">Open E <i>→</i></span>
+  </a>
+  <a class="card" href="f.html">
+    <span class="tag">Direction F</span>
+    <h2>Bento + story</h2>
+    <p>A sticky phone walks through a member's night out as you scroll, then the proof points land in a bento grid. Sora type.</p>
+    <ul><li>Countdown, ticket stepper, queue skip, resale graph, deals</li><li>Bento tiles with spotlight hover</li><li>Rotating member quotes</li></ul>
+    <span class="go">Open F <i>→</i></span>
+  </a>
+</div>
+<footer>Hidden extra in every direction: type <b>wbk</b> anywhere on the page.</footer>
+</body>
+</html>

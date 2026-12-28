@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WBK+ — Direction A · Motion</title>
+<meta name="description" content="WBK+ is the webook.com membership. Early access to high-demand events, extra tickets, higher resale earnings and exclusive partner deals — from SAR 10/month." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0b0e;
+  --surface:#131316;
+  --surface-2:#18181b;
+  --surface-3:#27272a;
+  --text-1:#e4e4e7;
+  --text-2:#a1a1aa;
+  --text-3:#71717a;
+  --brand:#ff2c79;
+  --green:#4ade80;
+  --gold:#ffe000;
+  --border-1:rgba(255,255,255,.10);
+  --border-2:rgba(255,255,255,.05);
+  --r-card:24px;
+  --r-container:34px;
+  --wrap:1336px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--text-1);
+  font-family:'Figtree',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.display{font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+
+/* ===== craft layer ===== */
+::selection{background:rgba(255,44,121,.9);color:#fff}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+body{animation:page-in .5s ease-out}
+@keyframes page-in{from{opacity:0}to{opacity:1}}
+/* film grain */
+.grain{
+  position:fixed;inset:0;z-index:200;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+/* scroll progress */
+.progress{
+  position:fixed;top:0;left:0;width:100%;height:2px;z-index:300;
+  background:var(--brand);transform-origin:0 50%;transform:scaleX(0);
+  pointer-events:none;
+}
+/* custom cursor (enabled via body.cc on fine pointers) */
+body.cc, body.cc a, body.cc button{cursor:none}
+.cur-dot,.cur-ring{
+  position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:400;
+  mix-blend-mode:difference;
+  opacity:0;transition:opacity .3s;
+}
+body.cc-live .cur-dot,body.cc-live .cur-ring{opacity:1}
+.cur-dot{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%)}
+.cur-ring{
+  width:34px;height:34px;border:1.5px solid rgba(255,255,255,.7);
+  transform:translate(-50%,-50%);
+  transition:width .25s ease,height .25s ease,opacity .25s;
+}
+body.cc-hover .cur-ring{width:58px;height:58px}
+/* masked word-reveal for section titles */
+h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h2 .wi{display:inline-block;transform:translateY(112%);transition:transform .85s cubic-bezier(.16,1,.3,1)}
+.in h2 .wi,[data-reveal].in .wi{transform:none}
+@media (prefers-reduced-motion: reduce){h2 .wi{transform:none;transition:none}}
+/* perk tilt + deal media zoom */
+.perk{transform-style:preserve-3d;will-change:transform}
+.perk.in{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .7s ease}
+.deal-media{overflow:hidden;border-radius:24px}
+.deal-media img{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.deal:hover .deal-media img{transform:scale(1.045)}
+/* magnetic CTAs */
+.btn-hero-solid,.btn-brand{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+
+/* ================= NAV ================= */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,11,14,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.nav-in{
+  max-width:1464px;margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;gap:26px;
+}
+.nav-logo img{height:26px;width:auto}
+.nav-links{display:flex;gap:26px;font-size:15px;color:var(--text-1)}
+.nav-links a:hover{color:#fff}
+.nav-search{
+  flex:1;max-width:408px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--border-1);border-radius:12px;
+  padding:11px 16px;color:var(--text-3);font-size:15px;
+}
+.nav-right{display:flex;align-items:center;gap:22px;font-size:15px}
+.nav-plus{display:flex;align-items:center;gap:6px;color:var(--brand);font-weight:600}
+.nav-plus img{width:18px;height:18px}
+.nav-utils{
+  display:flex;align-items:center;
+  background:var(--surface-2);border-radius:12px;padding:9px 4px;
+}
+.nav-utils span{display:flex;padding:0 10px;color:var(--text-2)}
+.nav-utils span+span{border-left:1px solid var(--border-1)}
+.nav-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
+@media(max-width:1180px){.nav-links,.nav-right>a{display:none}.nav-search{margin:0}}
+
+/* ================= HERO (Nadmah-style) ================= */
+.hero{
+  position:relative;text-align:center;
+  min-height:calc(92vh - 72px);
+  padding:120px 24px 0;
+  overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero::before{ /* dark vignette */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 46% at 50% 30%, rgba(120,20,52,.18), transparent 75%);
+  pointer-events:none;
+}
+/* LightRays WebGL shader background (.hero .hero-rays beats the .hero>* position rule) */
+.hero .hero-rays{
+  position:absolute;inset:0;z-index:0;
+  pointer-events:none;overflow:hidden;
+}
+.hero .hero-rays canvas{width:100%;height:100%;display:block}
+.hero>*{position:relative}
+.hero-logo{
+  width:128px;height:128px;margin:0 auto 28px;
+  filter:drop-shadow(0 18px 44px rgba(255,44,121,.35));
+}
+.members-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:999px;
+  padding:7px 16px 7px 8px;
+  font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-1);
+  margin-bottom:30px;
+}
+.members-pill .avs{display:flex}
+.members-pill .avs img{width:26px;height:26px;border-radius:50%;border:2px solid #232326;object-fit:cover}
+.members-pill .avs img+img{margin-left:-9px}
+.hero h1{
+  font-size:clamp(34px,8.5vw,76px);line-height:1.04;margin-bottom:22px;
+  /* moving highlight band over the metallic base — both clipped to the text */
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,#fbfbfc 6%,#d9d9de 46%,#7c7c85 100%);
+  background-size:250% 100%, 100% 100%;
+  background-position:220% 0, 0 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:h1-shimmer 4.5s ease-in-out infinite;
+}
+@keyframes h1-shimmer{
+  0%{background-position:220% 0, 0 0}
+  55%,100%{background-position:-130% 0, 0 0}
+}
+@media (prefers-reduced-motion: reduce){.hero h1{animation:none}}
+.hero-sub{color:var(--text-2);font-size:16.5px;line-height:1.6;max-width:52ch;margin:0 auto 38px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn-hero-solid{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#0b0b0e;border-radius:999px;
+  padding:15px 26px;font-size:15.5px;font-weight:700;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn-hero-solid:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,255,255,.18)}
+/* bottom mark: ambient sparkles anchored to the hero base */
+.hero-mark{
+  position:relative;width:100%;height:90px;margin-top:auto;
+  pointer-events:none;
+}
+.hero-mark .spark{
+  --so:.65;
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:#fff;opacity:var(--so);box-shadow:0 0 6px rgba(255,255,255,.8);
+  animation:spark-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes spark-twinkle{
+  0%,100%{opacity:var(--so);transform:scale(1)}
+  50%{opacity:calc(var(--so)*.15);transform:scale(.55)}
+}
+.hero-mark .spark.s1{left:34%;bottom:150px}
+.hero-mark .spark.s2{left:63%;bottom:210px;--so:.4;animation-duration:4.6s;animation-delay:-1.2s}
+.hero-mark .spark.s3{left:58%;bottom:60px;--so:.8;animation-duration:2.8s;animation-delay:-2s}
+.hero-mark .spark.s4{left:40%;bottom:40px;--so:.35;animation-duration:5.2s;animation-delay:-3s}
+@media (prefers-reduced-motion: reduce){
+  .hero-mark .spark{animation:none}
+}
+.btn-brand{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--brand);color:#fff;
+  border-radius:999px;padding:16px 30px;
+  font-size:16px;font-weight:600;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn-brand:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,44,121,.4)}
+
+/* ================= PERKS ================= */
+.perks{max-width:var(--wrap);margin:0 auto;padding:0 24px 96px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.perk{
+  background:linear-gradient(180deg,#1a1a1e 0%,#131316 55%);
+  border-radius:20px;padding:26px 24px 30px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.perk img{width:54px;height:54px;margin-bottom:22px}
+.perk h3{font-size:20px;font-weight:700;margin-bottom:8px;color:#fff}
+.perk p{font-size:14.5px;color:var(--text-2)}
+@media(max-width:1000px){.perks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.perks{grid-template-columns:1fr}}
+
+/* ================= DEALS ================= */
+.deals{max-width:var(--wrap);margin:0 auto;padding:0 24px 40px}
+.deals-head{text-align:center;margin-bottom:44px}
+.eyebrow{color:var(--brand);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.deals-head h2{font-size:clamp(30px,5.6vw,44px)}
+/* shared section header: label + title + description */
+.sec-head{max-width:var(--wrap);margin:0 auto 44px;padding:0 24px;text-align:center}
+.sec-head h2{font-size:clamp(30px,5.6vw,44px)}
+.sec-sub{color:var(--text-2);font-size:16.5px;line-height:1.6;max-width:56ch;margin:5px auto 0}
+.deal{
+  background:var(--surface);
+  border-radius:var(--r-container);
+  padding:40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  margin-bottom:24px;
+}
+.deal-copy{padding:0 0 0 24px}
+.deal.media-left .deal-copy{order:2;padding:0 24px 0 0}
+.deal.media-left .deal-media{order:1}
+.deal-logo{height:34px;width:auto;margin-bottom:28px}
+.deal-copy h3{font-size:29px;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1.15;margin-bottom:10px;color:#fff}
+.deal-copy p{font-size:16px;color:var(--text-2);max-width:46ch;margin-bottom:28px}
+.btn-ghost{
+  display:inline-flex;background:var(--surface-3);
+  border-radius:999px;padding:13px 24px;
+  color:#fff;font-size:15px;font-weight:600;
+  transition:background .2s;
+}
+.btn-ghost:hover{background:#323238}
+.deal-media img{width:100%;border-radius:24px;aspect-ratio:600/400;object-fit:cover}
+
+/* scroll-stacking cards (enabled by JS on wide screens, motion permitting) */
+.deals-stack.stacked{--stack-top:110px;padding-bottom:60px}
+.deals-stack.stacked .deal{
+  position:sticky;top:var(--stack-top);
+  margin-bottom:0;
+  transform-origin:50% 0;
+  will-change:transform;
+  box-shadow:0 -18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.deals-stack.stacked .deal + .deal{margin-top:42vh}
+@media(max-width:900px){
+  .deal{grid-template-columns:1fr;padding:24px}
+  .deal-copy,.deal.media-left .deal-copy{padding:16px 8px;order:2}
+  .deal-media{order:1}
+}
+
+/* ================= EXTRA DISCOUNTS ================= */
+.discounts{
+  position:relative;text-align:center;
+  padding:110px 24px 96px;overflow:hidden;
+}
+.discounts::before{
+  content:"";position:absolute;inset:0;
+  /* ellipse fully contained in the section (60% + 40% < 100%), so the glow
+     reaches transparent before the edges instead of being clipped to a hard line */
+  background:radial-gradient(58% 40% at 50% 60%, rgba(255,44,121,.18), rgba(255,44,121,.05) 52%, transparent 76%);
+  pointer-events:none;
+}
+.discounts>*{position:relative}
+.discounts h2{font-size:44px;margin-bottom:14px}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);border-radius:10px;
+  padding:6px 14px;font-size:15px;color:var(--text-1);
+  margin-bottom:56px;
+}
+.tag-pill i{font-style:normal;font-size:11px;color:var(--text-2)}
+.tiles{max-width:var(--wrap);margin:0 auto}
+/* infinite logo marquee */
+.tile-row{
+  overflow:hidden;margin-bottom:24px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:marquee 40s linear infinite;
+}
+.tile-row.reverse .marquee-track{animation-direction:reverse;animation-duration:48s}
+.tile-row:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
+.tile{
+  width:144px;height:144px;flex:0 0 auto;
+  margin-right:24px;
+  background:#fff;
+  border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+}
+.tile img{width:68%;height:68%;object-fit:contain}
+.discounts .btn-ghost{margin-top:32px}
+@media(max-width:1240px){.tile{width:118px;height:118px}}
+
+/* ================= PRICING ================= */
+.pricing{max-width:var(--wrap);margin:0 auto;padding:40px 24px 40px}
+.pricing-head{text-align:center;margin-bottom:56px}
+.pricing-head h2{font-size:clamp(30px,5.6vw,44px)}
+.toggle{
+  position:relative;
+  display:inline-grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  background:var(--surface-2);border-radius:999px;padding:5px;
+  min-width:348px;
+}
+/* sliding knob */
+.toggle .knob{
+  position:absolute;top:5px;left:5px;
+  width:calc(50% - 5px);height:calc(100% - 10px);
+  background:#313135;border-radius:999px;
+  transition:transform .38s cubic-bezier(.22,1,.36,1);
+}
+.toggle.annual .knob{transform:translateX(100%)}
+@media (prefers-reduced-motion: reduce){.toggle .knob{transition:none}}
+.toggle button{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:11px 22px;
+  font-size:15px;font-weight:600;color:var(--text-2);
+  transition:color .25s;
+}
+.toggle button.on{color:#fff}
+.toggle .save{
+  background:var(--brand);color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;white-space:nowrap;
+}
+@media(max-width:420px){
+  .toggle{min-width:0;width:100%;max-width:340px}
+  .toggle button{padding:11px 10px;font-size:14px}
+  .toggle .save{font-size:10px;padding:2px 7px}
+}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{
+  position:relative;
+  background:linear-gradient(180deg,#19191d 0%,#131316 40%);
+  border-radius:var(--r-card);padding:26px 22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  display:flex;flex-direction:column;
+  --mx:50%;--my:40%;--accent:#ff2c79;
+}
+/* spotlight glow — enabled only when a fine pointer exists (.spotlight set by JS) */
+.spotlight .plan::before,.spotlight .plan::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;opacity:0;transition:opacity .35s ease;
+}
+/* soft radial glow that follows the cursor */
+.spotlight .plan::before{
+  background:radial-gradient(340px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);
+}
+/* 1px border ring, brightest nearest the pointer */
+.spotlight .plan::after{
+  padding:1px;
+  background:radial-gradient(260px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 80%, transparent), transparent 72%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+}
+.spotlight .plan:hover::before,.spotlight .plan:hover::after{opacity:1}
+.plan .seal{width:56px;height:56px;margin-bottom:18px}
+.plan h3{font-size:24px;font-weight:700;color:#fff}
+.plan .sub{font-size:14px;color:var(--text-2);margin-bottom:18px}
+.price-row{display:flex;align-items:baseline;gap:6px}
+.price-row .riyal{width:15px;height:16px;align-self:center;opacity:.95}
+.price-row .amount{font-size:24px;font-weight:800;color:#fff}
+.price-row .per{font-size:15px;color:var(--text-3)}
+.old-row{display:flex;align-items:center;gap:7px;margin-top:3px;margin-bottom:20px;font-size:12.5px}
+.old-row .riyal{width:9px;height:10px;opacity:.55}
+.old-row .old{color:var(--text-3);text-decoration:line-through}
+.old-row .off{color:var(--green);font-weight:600}
+.btn-sub{
+  width:100%;background:#fff;color:#0b0b0e;
+  border-radius:999px;padding:13px;
+  font-size:15px;font-weight:700;
+  transition:transform .2s;
+}
+.btn-sub:hover{transform:translateY(-1px)}
+.plan.black .btn-sub{background:var(--brand);color:#fff}
+.most-value{
+  position:absolute;top:20px;right:20px;
+  display:flex;align-items:center;gap:5px;
+  border:1px solid var(--brand);color:var(--brand);
+  border-radius:999px;padding:5px 12px;
+  font-size:12.5px;font-weight:700;
+}
+.plan .feats{border-top:1px solid var(--border-2);margin-top:22px;padding-top:8px}
+.feat{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 0;font-size:14.5px;
+}
+.feat svg{width:16px;height:16px;flex:0 0 auto}
+.feat .lbl{color:var(--text-1)}
+.feat .val{margin-left:auto;color:#fff;font-weight:600;display:flex;align-items:center}
+.feat .val svg{width:15px;height:15px}
+.feat.off{opacity:.38}
+.feat.off .val{font-weight:400}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.plans{grid-template-columns:1fr}}
+
+/* ================= COMPARE TABLE ================= */
+.compare{max-width:var(--wrap);margin:0 auto 110px;padding:56px 24px 10px}
+.compare table{width:100%;border-collapse:collapse;min-width:960px}
+.compare th{font-weight:400;vertical-align:bottom;padding:0 10px 26px}
+/* SignNow-style pinning: the tier header sticks to the viewport (below the nav)
+   while the page scrolls through the benefit rows; when the table's bottom
+   reaches the header, sticky containment pushes it away and it disappears */
+.compare thead th{position:sticky;top:70px;z-index:5;background:var(--bg);padding-top:14px}
+.compare td.rowlbl{background:var(--bg)}
+/* narrow screens: table scrolls horizontally instead, with a pinned label column.
+   Side padding must be zero here — sticky cells pin to the scrollport edge, so any
+   section padding becomes a gutter that scrolled content bleeds through. */
+@media(max-width:1000px){
+  .compare{
+    overflow:auto;
+    max-height:calc(100vh - 130px);
+    padding-left:0;padding-right:0;padding-top:24px;
+    scrollbar-width:thin;scrollbar-color:#3a3a40 transparent;
+  }
+  .compare::-webkit-scrollbar{height:8px;width:8px}
+  .compare::-webkit-scrollbar-track{background:transparent}
+  .compare::-webkit-scrollbar-thumb{background:#3a3a40;border-radius:99px}
+  .compare table{min-width:840px}
+  .compare thead th{
+    position:sticky;top:0;z-index:3;background:var(--bg);
+    padding-top:6px;padding-bottom:14px;
+  }
+  /* corner pinned on both axes over the two-axis inner scroll */
+  .compare thead th:first-child{
+    left:0;z-index:5;
+    width:132px;min-width:132px;max-width:132px;
+  }
+  .compare td.rowlbl{
+    position:sticky;left:0;z-index:1;background:var(--bg);
+    width:132px;min-width:132px;max-width:132px;
+    font-size:13.5px;gap:7px;padding-left:16px;
+  }
+  .compare td{font-size:14px;padding:16px 8px}
+  .col-head img{width:44px;height:44px;margin-bottom:8px}
+  .col-head .pname{font-size:15px;margin-bottom:4px}
+  .col-head .pprice{margin-bottom:0}
+  .col-head .pprice b{font-size:14.5px}
+  .col-head .free{margin-bottom:0;font-size:14.5px}
+  /* pinned header stays shallow: comparison is the job here, CTAs live in the plan cards */
+  .compare .col-head .btn-sub,.compare .btn-current{display:none}
+  .compare tbody tr:hover td{background:transparent}
+  .compare tbody tr:hover td.rowlbl{background:var(--bg)}
+}
+/* row-hover highlight */
+.compare tbody tr td{transition:background .2s}
+.compare tbody tr:hover td{background:rgba(255,255,255,.035)}
+.compare tbody tr:hover td.rowlbl{background:#151518}
+.compare .col-head{text-align:center}
+.col-head img{width:64px;height:64px;margin:0 auto 12px}
+.col-head .pname{font-size:19px;font-weight:700;color:#fff;margin-bottom:10px}
+.col-head .pprice{display:flex;align-items:baseline;justify-content:center;gap:2px;margin-bottom:16px}
+.col-head .pprice span{margin-left:3px}
+.col-head .pprice .riyal{width:12px;height:13px;align-self:center;margin:0}
+.col-head .pprice b{font-size:17px;font-weight:800;color:#fff}
+.col-head .pprice span{font-size:14px;color:var(--text-3)}
+.col-head .free{color:var(--green);font-weight:700;font-size:16px;margin-bottom:16px}
+.col-head .btn-sub{max-width:150px;margin:0 auto;padding:11px}
+.btn-current{
+  width:100%;max-width:150px;margin:0 auto;display:block;
+  background:var(--surface-2);color:var(--text-2);
+  border-radius:999px;padding:11px;font-size:15px;font-weight:600;cursor:default;
+}
+.compare td{
+  text-align:center;padding:22px 10px;
+  font-size:15px;color:var(--text-1);
+  border-top:1px solid var(--border-2);
+}
+.compare td.rowlbl{
+  text-align:left;display:flex;align-items:center;gap:9px;
+  font-size:16px;color:var(--text-1);
+  border-top:1px solid var(--border-2);
+}
+.compare td.rowlbl svg{width:16px;height:16px;color:var(--text-2)}
+.compare td .dash{color:var(--text-3)}
+.compare td svg{width:15px;height:15px}
+
+/* ================= REVIEWS ================= */
+.reviews{max-width:var(--wrap);margin:0 auto;padding:0 24px 110px;text-align:center}
+.laurel-box{display:inline-flex;align-items:center;gap:14px;margin-bottom:56px}
+.laurel-box img{height:74px;width:auto;opacity:.95}
+.laurel-box img.flip{transform:scaleX(-1)}
+.laurel-mid .big{font-size:34px;font-weight:900;color:#fff;line-height:1.05}
+.laurel-mid .small{font-size:12.5px;color:var(--text-2);margin-bottom:7px}
+.star-ramp{display:flex;align-items:center;justify-content:center;gap:4px}
+.star-ramp svg{color:var(--gold)}
+.reviews h2{font-size:clamp(30px,5.6vw,44px)}
+/* auto-scrolling testimonial marquee (content duplicated once; loop = -50%) */
+.review-marquee{
+  overflow:hidden;text-align:left;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.review-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.review-marquee:hover .review-track{animation-play-state:paused}
+.review-track .review{width:min(420px,82vw);flex:0 0 auto;margin-right:16px}
+@media (prefers-reduced-motion: reduce){
+  .review-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .review-track > div[aria-hidden]{display:none!important}
+}
+.review{
+  background:var(--surface);border-radius:20px;padding:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  display:flex;flex-direction:column;gap:16px;
+}
+.review .stars{display:flex;gap:4px;color:var(--gold)}
+/* animated reviews: stars pop in with spring ease once the marquee reveals */
+.review{will-change:transform;transition:transform .3s ease,box-shadow .3s ease}
+.review:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.review:nth-child(1){--sd:.35s}
+.review:nth-child(2){--sd:.55s}
+.review:nth-child(3){--sd:.75s}
+.review .stars svg{
+  opacity:0;transform:scale(.2) rotate(-40deg);
+  transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+.review-marquee.in .stars svg{opacity:1;transform:none}
+.review .stars svg:nth-child(1){transition-delay:var(--sd)}
+.review .stars svg:nth-child(2){transition-delay:calc(var(--sd) + .07s)}
+.review .stars svg:nth-child(3){transition-delay:calc(var(--sd) + .14s)}
+.review .stars svg:nth-child(4){transition-delay:calc(var(--sd) + .21s)}
+.review .stars svg:nth-child(5){transition-delay:calc(var(--sd) + .28s)}
+/* laurel star ramp pops in too (--so preserves the dimmed outer stars) */
+.star-ramp svg{--so:1;opacity:0;transform:scale(.2);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.star-ramp svg.dim{--so:.4}
+.laurel-box.in .star-ramp svg{opacity:var(--so);transform:none}
+.laurel-box .star-ramp svg:nth-child(1){transition-delay:.3s}
+.laurel-box .star-ramp svg:nth-child(2){transition-delay:.37s}
+.laurel-box .star-ramp svg:nth-child(3){transition-delay:.44s}
+.laurel-box .star-ramp svg:nth-child(4){transition-delay:.51s}
+.laurel-box .star-ramp svg:nth-child(5){transition-delay:.58s}
+@media (prefers-reduced-motion: reduce){
+  .review .stars svg,.star-ramp svg{opacity:1;transform:none;transition:none}
+  .star-ramp svg.dim{opacity:.4}
+  .review:hover{transform:none}
+}
+.review blockquote{font-size:16px;color:var(--text-1);line-height:1.55}
+.review .who{display:flex;align-items:center;gap:11px;margin-top:auto}
+.review .who img,.review .who .init{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.review .who .init{
+  background:#7b49ff;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;
+}
+.review .who b{display:block;font-size:14.5px;color:#fff}
+.review .who span{font-size:12.5px;color:var(--text-2)}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+
+/* ================= FAQ ================= */
+.faq{max-width:var(--wrap);margin:0 auto;padding:0 24px 120px;
+  display:grid;grid-template-columns:1fr 1.35fr;gap:60px;align-items:start}
+.faq h2{font-size:clamp(32px,6vw,52px);line-height:1.08}
+.faq-item{
+  background:var(--surface);border-radius:16px;margin-bottom:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:24px 26px;text-align:left;
+  font-size:16.5px;font-weight:600;color:#fff;
+}
+.faq-q .pm{position:relative;width:15px;height:15px;flex:0 0 auto}
+.faq-q .pm::before,.faq-q .pm::after{
+  content:"";position:absolute;background:#fff;transition:transform .3s;
+}
+.faq-q .pm::before{left:0;top:6.5px;width:15px;height:2px}
+.faq-q .pm::after{left:6.5px;top:0;width:2px;height:15px}
+.faq-item.open .faq-q .pm::after{transform:scaleY(0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 26px 24px;color:var(--text-2);font-size:15.5px;max-width:64ch}
+@media(max-width:900px){.faq{grid-template-columns:1fr;gap:32px}}
+
+/* ================= CTA ================= */
+.cta{
+  position:relative;text-align:center;padding:130px 24px 150px;overflow:hidden;
+}
+.cta::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(42% 60% at 50% 55%, rgba(255,44,121,.22), rgba(255,44,121,.07) 55%, transparent 78%);
+  pointer-events:none;
+}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(38px,5.2vw,64px);line-height:1.08;margin-bottom:16px}
+.cta h2 .pink{color:var(--brand)}
+.cta p{color:var(--text-2);font-size:17px;margin-bottom:40px}
+
+/* ================= FOOTER ================= */
+footer{border-top:1px solid var(--border-2);padding:44px 0 36px}
+.foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.foot-license{display:flex;align-items:center;gap:16px}
+.foot-license img{height:38px;width:auto}
+.lic-1{font-size:13.5px;font-weight:700;color:#fff}
+.lic-2{font-size:12.5px;color:var(--text-2)}
+.lang-pill{
+  display:flex;align-items:center;gap:9px;
+  border:1px solid var(--border-1);border-radius:12px;
+  padding:13px 18px;font-size:14.5px;color:#fff;
+}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px 40px;padding-bottom:34px;border-bottom:1px solid var(--border-2);font-size:15px;color:var(--text-1)}
+.foot-links a:hover{color:#fff}
+.foot-mid{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--border-2)}
+.socials{display:flex;gap:20px}
+.socials a{color:#fff;opacity:.9}
+.socials svg{width:19px;height:19px}
+.dl-note{font-size:14px;color:var(--text-2);margin-left:auto}
+.store-badges{display:flex;gap:10px}
+.store{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;color:#0b0b0e;border-radius:9px;padding:7px 12px;
+}
+.store span{display:flex;flex-direction:column;line-height:1.12}
+.store i{font-style:normal;font-size:8.5px;letter-spacing:.02em}
+.store b{font-size:12.5px}
+.pay-chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pay-chips span{
+  display:flex;align-items:center;justify-content:center;
+  min-width:46px;height:30px;padding:0 8px;
+  background:#101013;border:1px solid var(--border-2);border-radius:6px;
+  font-size:11px;font-weight:800;color:#e8e8ee;
+}
+.pay-chips .visa{color:#7c9dff;font-style:italic;letter-spacing:.02em}
+.pay-chips .mada{color:#5eb6a8;font-size:9.5px}
+.pay-chips .amex{color:#7c9dff}
+.pay-chips .mc{gap:0}
+.pay-chips .mc i{width:14px;height:14px;border-radius:50%;display:block}
+.pay-chips .mc i:first-child{background:#eb001b}
+.pay-chips .mc i:last-child{background:#f79e1b;margin-left:-6px;mix-blend-mode:screen}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:13.5px;color:var(--text-2)}
+@media(max-width:900px){.dl-note{margin-left:0}}
+</style>
+<link rel="stylesheet" href="a-motion.css" />
+</head>
+<body>
+<div class="pre" aria-hidden="true">
+  <img class="pre-badge" src="../assets/plus_badge.svg" alt="" />
+  <div class="pre-count"><span>0</span></div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="nav-in">
+    <a class="nav-logo" href="#"><img src="../assets/wbk_logo.png" alt="webook.com" /></a>
+    <div class="nav-links">
+      <a href="#">Explore</a><a href="#">Flights</a><a href="#">Hotels</a><a href="#">Tickets resale</a>
+    </div>
+    <div class="nav-search" role="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Search on webook.com
+    </div>
+    <div class="nav-right">
+      <a class="nav-plus" href="#plans"><img src="../assets/seal_basic.png" alt="" />WBK+</a>
+      <a href="#">Business partners</a>
+      <a href="#">Blog</a>
+      <div class="nav-utils">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg></span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span>
+      </div>
+      <img class="nav-avatar" src="../assets/avatar_3d.png" alt="Profile" />
+    </div>
+  </div>
+</nav>
+<main class="a-main">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-rays" aria-hidden="true"></div>
+
+  <div class="hero-stack">
+  <span class="hero-logo-wrap"><img class="hero-logo" src="../assets/plus_badge.svg" alt="WBK Plus" /></span>
+  <div class="members-pill">
+    <span class="avs">
+      <img src="../assets/avatar1.jpg" alt="" /><img src="../assets/avatar2.jpg" alt="" /><img src="../assets/avatar3.jpg" alt="" />
+    </span>
+    Trusted by 10,000+ members
+  </div>
+  <h1 class="display">Elevate your<br />experience</h1>
+  <p class="hero-sub">Early access, extra tickets, resale earnings and exclusive deals — one membership.</p>
+  <div class="hero-ctas">
+    <a class="btn-hero-solid" href="#plans">Pick your WBK+ plan</a>
+  </div>
+
+  </div>
+
+  <div class="hero-mark" aria-hidden="true">
+    <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+  </div>
+</header>
+
+<!-- ================= PERKS ================= -->
+<div class="sec-head" style="margin-top:28px" data-reveal>
+  <h2 class="display">Everything you unlock</h2>
+  <p class="sec-sub">Four benefits on every booking.</p>
+</div>
+<section class="perks">
+  <div class="perk" data-reveal>
+    <img src="../assets/perk_ticket.png" alt="" />
+    <h3>Extra tickets</h3>
+    <p>Book beyond standard limits.</p>
+  </div>
+  <div class="perk" data-reveal>
+    <img src="../assets/perk_rope.png" alt="" />
+    <h3>Priority access</h3>
+    <p>Skip queues and beat the rush.</p>
+  </div>
+  <div class="perk" data-reveal>
+    <img src="../assets/perk_projector.png" alt="" />
+    <h3>Exclusive content</h3>
+    <p>Free live streams, members only.</p>
+  </div>
+  <div class="perk" data-reveal>
+    <img src="../assets/perk_moneybag.png" alt="" />
+    <h3>Resale earnings</h3>
+    <p>Resell higher, keep more.</p>
+  </div>
+</section>
+
+<!-- ================= DEALS ================= -->
+<section class="deals">
+  <div class="deals-head" data-reveal>
+    <h2 class="display">Deals</h2>
+    <p class="sec-sub">Offers from brands members love.</p>
+  </div>
+
+  <div class="deals-stack">
+  <div class="deal" data-reveal>
+    <div class="deal-copy">
+      <img class="deal-logo" src="../assets/partner_mbc_logo.png" alt="MBC" />
+      <h3>Why pick 1 when you can get all?</h3>
+      <p>Stream the biggest hits on MBC Shahid, Disney+ and OSN+ — and save up to 35% when you bundle all three.</p>
+      <a class="btn-ghost" href="#">Get the bundle</a>
+    </div>
+    <div class="deal-media"><img src="../assets/shahid_vip.png" alt="Shahid VIP" /></div>
+  </div>
+
+  <div class="deal media-left" data-reveal>
+    <div class="deal-media"><img src="../assets/anghami_free_music.png" alt="Anghami — free music anytime, anywhere" /></div>
+    <div class="deal-copy">
+      <img class="deal-logo" src="../assets/partner_anghami_logo.png" alt="Anghami" />
+      <h3>Your first month, on us</h3>
+      <p>Enjoy Anghami Premium free for a month, then keep saving with discounts tied to your plan.</p>
+      <a class="btn-ghost" href="#">Claim your free month</a>
+    </div>
+  </div>
+
+  <div class="deal" data-reveal>
+    <div class="deal-copy">
+      <img class="deal-logo" src="../assets/partner_bolt_logo.png" alt="Bolt" />
+      <h3>Ride your first month free</h3>
+      <p>Your first month of Bolt rides is covered — with ongoing member discounts after that.</p>
+      <a class="btn-ghost" href="#">Unlock the deal</a>
+    </div>
+    <div class="deal-media"><img src="../assets/bolt_drive.png" alt="Bolt Drive" /></div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= EXTRA DISCOUNTS ================= -->
+<section class="discounts">
+  <div class="sec-head" style="margin-bottom:56px" data-reveal>
+    <h2 class="display">Extra discounts</h2>
+    <p class="sec-sub">Members-only savings, refreshed monthly.</p>
+  </div>
+  <div class="tiles" data-reveal>
+    <div class="tile-row" id="tileRow1"></div>
+    <div class="tile-row reverse" id="tileRow2"></div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="plans">
+  <div class="pricing-head" data-reveal>
+    <h2 class="display">Pick your plan</h2>
+    <p class="sec-sub" style="margin-bottom:30px">Save 50% with annual billing.</p>
+    <div class="toggle annual" id="billingToggle" role="tablist" aria-label="Billing period">
+      <span class="knob" aria-hidden="true"></span>
+      <button id="btnMonthly" role="tab" aria-selected="false">Monthly</button>
+      <button id="btnAnnually" class="on" role="tab" aria-selected="true">Annually <span class="save">Save 50%</span></button>
+    </div>
+  </div>
+  <div class="plans" id="plansGrid"><!-- rendered by JS --></div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<div class="sec-head" style="margin:40px auto 0" data-reveal>
+  <h2 class="display">Compare plans</h2>
+  <p class="sec-sub">What each tier unlocks, side by side.</p>
+</div>
+<section class="compare" data-reveal>
+  <table id="compareTable"><!-- rendered by JS --></table>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews">
+  <div class="laurel-box" data-reveal>
+    <img src="../assets/laurel.png" alt="" />
+    <div class="laurel-mid">
+      <div class="big">10K+</div>
+      <div class="small">Happy members</div>
+      <div class="star-ramp" id="starRamp"></div>
+    </div>
+    <img class="flip" src="../assets/laurel.png" alt="" />
+  </div>
+  <div class="sec-head" data-reveal>
+    <h2 class="display">What members are saying</h2>
+    <p class="sec-sub">Real members, real upgrades.</p>
+  </div>
+  <div class="review-marquee" data-reveal>
+    <div class="review-track">
+    <article class="review">
+      <div class="stars" data-stars="5"></div>
+      <blockquote>&ldquo;Priority booking gave me peace of mind during high-demand events.&rdquo;</blockquote>
+      <div class="who">
+        <span class="init">OK</span>
+        <div><b>Omar K.</b><span>Gold member</span></div>
+      </div>
+    </article>
+    <article class="review">
+      <div class="stars" data-stars="5"></div>
+      <blockquote>&ldquo;I got my tickets before the general sale even opened.&rdquo;</blockquote>
+      <div class="who">
+        <img src="../assets/avatar2.jpg" alt="" />
+        <div><b>Layla A.</b><span>Diamond member</span></div>
+      </div>
+    </article>
+    <article class="review">
+      <div class="stars" data-stars="5"></div>
+      <blockquote>&ldquo;The resale limits paid for my membership in one weekend.&rdquo;</blockquote>
+      <div class="who">
+        <img src="../assets/avatar3.jpg" alt="" />
+        <div><b>Faisal T.</b><span>Black member</span></div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+  <div data-reveal>
+    <h2 class="display">Frequently asked questions</h2>
+    <p class="sec-sub" style="margin:5px 0 0;max-width:40ch">Quick answers to common questions.</p>
+  </div>
+  <div data-reveal>
+    <div class="faq-item">
+      <button class="faq-q">Can I try WBK+ for free?<span class="pm"></span></button>
+      <div class="faq-a"><p>Yes — every new member gets a 7-day free trial. Cancel before it ends and pay nothing.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Which WBK+ plans are available?<span class="pm"></span></button>
+      <div class="faq-a"><p>Riyadh Season, Gold, Diamond and Black — pay monthly, or save 50% with annual billing.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I cancel my subscription?<span class="pm"></span></button>
+      <div class="faq-a"><p>Any time, from your account settings. Benefits stay active until your billing period ends.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What do Super Deals include?<span class="pm"></span></button>
+      <div class="faq-a"><p>Members-only discounts at partner restaurants, brands and venues — refreshed monthly.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Which ticket types can I book?<span class="pm"></span></button>
+      <div class="faq-a"><p>Standard, Premium and member-only tickets — with early access on high-demand events.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <h2 class="display" data-reveal>Ready to level up<br /><span class="pink">your experience?</span></h2>
+  <p data-reveal>Join 10,000+ members and never miss a drop.</p>
+  <a class="btn-brand" href="#plans" data-reveal>Join WBK+</a>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-license">
+        <img src="../assets/wbk_logo.png" alt="webook" />
+        <div>
+          <div class="lic-1">Licensed by Ministry of Tourism</div>
+          <div class="lic-2">License no. 73105116</div>
+        </div>
+      </div>
+      <button class="lang-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>
+        English | SAR
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="foot-links" role="navigation" aria-label="Footer">
+      <a href="#">Careers</a><a href="#">Contact us</a><a href="#">Advertise on webook</a>
+      <a href="#">Care center &amp; FAQs</a><a href="#">About us</a><a href="#">Startup accelerator fund</a>
+      <a href="#">Blog</a><a href="#">Report security vulnerability</a>
+      <a href="#">Privacy policy</a><a href="#">Terms &amp; conditions</a>
+    </div>
+
+    <div class="foot-mid">
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2c-.3-1-1-1.8-2-2C19.1 4.7 12 4.7 12 4.7s-7.1 0-9 .5c-1 .3-1.7 1-2 2C.5 9.1.5 12 .5 12s0 2.9.5 4.8c.3 1 1 1.8 2 2 1.9.5 9 .5 9 .5s7.1 0 9-.5c1-.3 1.7-1 2-2 .5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8ZM9.8 15.3V8.7L15.9 12l-6.1 3.3Z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 2H21l-7.4 8.5L22.4 22h-6.8l-5.3-7-6.1 7H.9l7.9-9.1L1.6 2h7l4.8 6.3L17.7 2Zm-1.2 18h1.9L6.7 3.9H4.7L16.5 20Z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3-1.9 0-2.2 1.4-2.2 2.9V21h-4V9Z"/></svg></a>
+      </div>
+      <span class="dl-note">Download webook.com APP today to enjoy more</span>
+      <div class="store-badges">
+        <a href="#" class="store"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c0-2.4 2-3.56 2.08-3.62-1.13-1.66-2.9-1.88-3.53-1.9-1.5-.16-2.93.88-3.69.88-.76 0-1.94-.86-3.19-.84-1.64.03-3.15.96-4 2.42-1.7 2.96-.43 7.35 1.23 9.75.81 1.18 1.78 2.5 3.06 2.45 1.23-.05 1.69-.79 3.17-.79 1.48 0 1.9.79 3.19.77 1.32-.03 2.16-1.2 2.96-2.38.94-1.36 1.32-2.68 1.34-2.75-.03-.01-2.57-.99-2.6-3.99ZM14.6 5.4c.67-.82 1.13-1.95 1-3.08-.97.04-2.14.65-2.84 1.46-.62.72-1.17 1.87-1.03 2.98 1.09.08 2.2-.55 2.87-1.36Z"/></svg><span><i>Download on the</i><b>App Store</b></span></a>
+        <a href="#" class="store"><svg width="15" height="16" viewBox="0 0 24 26" fill="currentColor"><path d="M1.5 1.3C1.2 1.7 1 2.3 1 3v20c0 .7.2 1.3.5 1.7l.1.1L13 13.2v-.4L1.6 1.2l-.1.1Zm15.3 15.7-3.8-3.8v-.4l3.8-3.8.1.05 4.5 2.55c1.3.7 1.3 1.9 0 2.7l-4.5 2.6-.1.1Zm-.2.1L12.7 13 1.5 24.7c.4.45 1.1.5 1.9.05l13.2-7.65ZM3.4 1.25C2.6.8 1.9.85 1.5 1.3L12.7 13l3.9-4.05L3.4 1.25Z"/></svg><span><i>GET IT ON</i><b>Google Play</b></span></a>
+        <a href="#" class="store"><svg width="15" height="15" viewBox="0 0 24 24" fill="#e6293d"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M8 8.5c.6 2.4 2 4 4 4s3.4-1.6 4-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span><i>EXPLORE IT ON</i><b>AppGallery</b></span></a>
+      </div>
+      <div class="pay-chips">
+        <span class="mada">mada مدى</span>
+        <span> Pay</span>
+        <span class="visa">VISA</span>
+        <span class="mc"><i></i><i></i></span>
+        <span class="amex">AMEX</span>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>Copyright © 2025&nbsp;&nbsp;Webook.com&nbsp;&nbsp;|&nbsp;&nbsp;All Rights Reserved.</span>
+      <span>Commercial Registration No.: 8765432134&nbsp;&nbsp;&nbsp;&nbsp;VAT No.: 765434567898765</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- feature icons (exact Figma paths) ---------- */
+const ICONS = {
+  extra:'<path fill-rule="evenodd" clip-rule="evenodd" d="M1.33333 3.16667C1.33333 2.89052 1.55719 2.66667 1.83333 2.66667H14.1667C14.4428 2.66667 14.6667 2.89052 14.6667 3.16667V6.16667C14.6667 6.39214 14.5158 6.58972 14.2982 6.64905C12.9561 7.01507 12.9561 8.98493 14.2982 9.35095C14.5158 9.41028 14.6667 9.60786 14.6667 9.83333V12.8333C14.6667 13.1095 14.4428 13.3333 14.1667 13.3333H1.83333C1.55719 13.3333 1.33333 13.1095 1.33333 12.8333V9.83333C1.33333 9.60786 1.48424 9.41028 1.70177 9.35095C3.04385 8.98493 3.04385 7.01507 1.70177 6.64905C1.48424 6.58972 1.33333 6.39214 1.33333 6.16667V3.16667ZM2.33333 3.66667V5.81542C4.16667 6.63456 4.16667 9.36544 2.33333 10.1846V12.3333H13.6667V10.1846C11.8333 9.36544 11.8333 6.63456 13.6667 5.81542V3.66667H2.33333ZM10.1667 4.66667C10.4428 4.66667 10.6667 4.89052 10.6667 5.16667V5.5C10.6667 5.77614 10.4428 6 10.1667 6C9.89052 6 9.66667 5.77614 9.66667 5.5V5.16667C9.66667 4.89052 9.89052 4.66667 10.1667 4.66667ZM10.1667 7.33333C10.4428 7.33333 10.6667 7.55719 10.6667 7.83333V8.16667C10.6667 8.44281 10.4428 8.66667 10.1667 8.66667C9.89052 8.66667 9.66667 8.44281 9.66667 8.16667V7.83333C9.66667 7.55719 9.89052 7.33333 10.1667 7.33333ZM10.1667 10C10.4428 10 10.6667 10.2239 10.6667 10.5V10.8333C10.6667 11.1095 10.4428 11.3333 10.1667 11.3333C9.89052 11.3333 9.66667 11.1095 9.66667 10.8333V10.5C9.66667 10.2239 9.89052 10 10.1667 10Z"/>',
+  resell:'<path fill-rule="evenodd" clip-rule="evenodd" d="M6.16946 2.99766C6.20129 2.98517 6.23465 2.97253 6.2695 2.95986C6.667 2.81531 7.25637 2.66667 8 2.66667C8.74363 2.66667 9.333 2.81531 9.7305 2.95986C9.76535 2.97253 9.79871 2.98517 9.83054 2.99766L9.20467 4.66667H6.79533L6.16946 2.99766ZM5.51747 5.05637L4.52336 2.40541L4.96353 2.11197L5.33333 2.66667C4.96353 2.11197 4.96332 2.11211 4.96353 2.11197L4.96441 2.11138L4.96539 2.11073L4.96763 2.10926L4.97324 2.10559L4.98898 2.09552C5.00147 2.08763 5.01795 2.07744 5.03835 2.06529C5.07914 2.04099 5.13566 2.00879 5.20725 1.97144C5.35033 1.89679 5.5543 1.80118 5.81384 1.7068C6.333 1.51802 7.07697 1.33333 8 1.33333C8.92303 1.33333 9.667 1.51802 10.1862 1.7068C10.4457 1.80118 10.6497 1.89679 10.7928 1.97144C10.8643 2.00879 10.9209 2.04099 10.9616 2.06529C10.982 2.07744 10.9985 2.08763 11.011 2.09552L11.0268 2.10559L11.0324 2.10926L11.0346 2.11073L11.0356 2.11138C11.0358 2.11152 11.0365 2.11197 10.6667 2.66667L11.0365 2.11197L11.4766 2.40541L10.4825 5.05638C10.5264 5.08585 10.5726 5.1174 10.6208 5.15098C10.988 5.40689 11.4786 5.78579 11.9714 6.2786C12.9455 7.25265 14 8.74625 14 10.6667C14 11.452 13.8038 12.1269 13.4325 12.6868C13.0638 13.2428 12.5486 13.646 11.9696 13.935C10.8312 14.5032 9.37236 14.6667 8 14.6667C6.62764 14.6667 5.16878 14.5032 4.03044 13.935C3.45144 13.646 2.93624 13.2428 2.56749 12.6868C2.19617 12.1269 2.00001 11.452 2 10.6667C1.99999 8.74626 3.05453 7.25265 4.02859 6.27859C4.52139 5.78579 5.01204 5.40689 5.37922 5.15098C5.42741 5.11739 5.47359 5.08585 5.51747 5.05637ZM9.48536 6H6.51464C6.42483 6.05503 6.29626 6.13706 6.14161 6.24485C5.82128 6.46811 5.39526 6.79754 4.97139 7.22141C4.11211 8.08069 3.33332 9.25374 3.33333 10.6667C3.33334 11.2215 3.46879 11.6334 3.67865 11.9498C3.89108 12.2701 4.20662 12.5327 4.6259 12.742C5.4841 13.1704 6.6919 13.3333 8 13.3333C9.3081 13.3333 10.5159 13.1704 11.3741 12.742C11.7934 12.5327 12.1089 12.2701 12.3214 11.9498C12.5312 11.6334 12.6667 11.2215 12.6667 10.6667C12.6667 9.25375 11.8879 8.08069 11.0286 7.2214C10.6047 6.79754 10.1787 6.46811 9.85839 6.24485C9.70374 6.13706 9.57517 6.05503 9.48536 6Z"/>',
+  early:'<path fill-rule="evenodd" clip-rule="evenodd" d="M10 4C7.79086 4 6 5.79086 6 8C6 10.2091 7.79086 12 10 12C12.2091 12 14 10.2091 14 8C14 5.79086 12.2091 4 10 4ZM4.66667 8C4.66667 5.05448 7.05448 2.66667 10 2.66667C12.9455 2.66667 15.3333 5.05448 15.3333 8C15.3333 10.9455 12.9455 13.3333 10 13.3333C7.05448 13.3333 4.66667 10.9455 4.66667 8Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M1.33333 4.66667H4V6H1.33333V4.66667ZM0.666667 7.33333H3.33333V8.66667H0.666667V7.33333ZM1.33333 10H4V11.3333H1.33333V10Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.6667 5.33333V7.72386L11.9428 9L11 9.94281L9.33333 8.27614V5.33333H10.6667Z"/>',
+  arrowup:'<path fill-rule="evenodd" clip-rule="evenodd" d="M2.66667 1.33333L13.3333 1.33333V2.66667L2.66667 2.66667L2.66667 1.33333ZM8.00001 3.72386L11.7761 7.5L10.8333 8.44281L8.66667 6.27614L8.66668 14.6667L7.33335 14.6667L7.33333 6.27615L5.16666 8.44281L4.22386 7.5L8.00001 3.72386Z"/>',
+  fasttrack:'<path fill-rule="evenodd" clip-rule="evenodd" d="M3.33333 4.66667H6V6H3.33333V4.66667ZM0.666667 8H3.33333V9.33333H0.666667V8ZM2 11.3333H4.66667V12.6667H2V11.3333Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12.047 1L11.259 6.22205H15.3333L7.95299 15L8.74105 9.77796H4.66667L12.047 1ZM7.19459 8.59265H10.0963L9.72165 11.0751L12.8054 7.40735H9.90372L10.2783 4.92492L7.19459 8.59265Z"/>',
+  skipqueue:'<path fill-rule="evenodd" clip-rule="evenodd" d="M2.66667 2.66667L8 6.66667V2.66667L15.1111 8L8 13.3333V9.33333L2.66667 13.3333V2.66667ZM7.55556 8L4 10.6667V5.33333L7.55556 8ZM9.33333 5.33333V10.6667L12.8889 8L9.33333 5.33333Z"/>',
+  check:'<path fill-rule="evenodd" clip-rule="evenodd" d="M11.827 4.78846C12.0359 4.96908 12.0588 5.28483 11.8782 5.49371L6.97821 11.1604C6.88703 11.2658 6.75596 11.3284 6.61662 11.3331C6.47729 11.3377 6.34235 11.2839 6.24436 11.1848L4.14436 9.05979C3.95026 8.86337 3.95213 8.5468 4.14854 8.35269C4.34496 8.15859 4.66154 8.16046 4.85564 8.35688L6.57551 10.0972L11.1218 4.83963C11.3024 4.63075 11.6182 4.60784 11.827 4.78846Z"/>',
+  netflix:'<path fill-rule="evenodd" clip-rule="evenodd" d="M2 3.16667C2 2.89052 2.22386 2.66667 2.5 2.66667H13.5C13.7761 2.66667 14 2.89052 14 3.16667V10.8333C14 11.1095 13.7761 11.3333 13.5 11.3333H8.66667V12.6667H11.3333V14H4.66667V12.6667H7.33333V11.3333H2.5C2.22386 11.3333 2 11.1095 2 10.8333V3.16667ZM3.33333 4V10H12.6667V4H3.33333Z"/>'
+};
+function icon(name, cls){
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'+ICONS[name]+'</svg>';
+}
+const star = (s,cls)=>'<svg class="'+(cls||'')+'" width="'+s+'" height="'+Math.round(s*0.951)+'" viewBox="0 0 22.4868 21.3862" fill="currentColor" aria-hidden="true"><path d="M14.6483 7.13556L11.2434 0L7.8385 7.13556L0 8.16882L5.73414 13.6121L4.2946 21.3862L11.2434 17.6148L18.1922 21.3862L16.7527 13.6121L22.4868 8.16882L14.6483 7.13556Z"/></svg>';
+const riyal = (cls)=>'<img class="riyal '+(cls||'')+'" src="../assets/riyal.svg" alt="SAR" />';
+
+/* ---------- plans data (annual billing shown by default, per design) ---------- */
+const PLANS = [
+  {key:'riyadh', name:'Riyadh season', sub:'For Riyadh Season regulars', seal:'../assets/seal_riyadh.png',
+   price:10, old:15, black:false, accent:'#3e6df0',
+   feats:[
+     ['extra','Extra tickets','+1',true],
+     ['resell','Resell tickets','1.5x',true],
+     ['early','Early ticket access','-',false],
+     ['arrowup','Super deals discounts','-',false],
+     ['netflix','Netflix discount','-',false],
+   ]},
+  {key:'gold', name:'Gold', sub:'For frequent fans', seal:'../assets/seal_gold.png',
+   price:200, old:252, black:false, accent:'#e9a23b',
+   feats:[
+     ['extra','Extra tickets','+2',true],
+     ['resell','Resell tickets','3x',true],
+     ['early','Early ticket access','1h',true],
+     ['arrowup','Super deals discounts','check',true],
+     ['netflix','Netflix discount','10%',true],
+   ]},
+  {key:'diamond', name:'Diamond', sub:'For fans who want it all', seal:'../assets/seal_diamond.png',
+   price:2000, old:2500, black:false, accent:'#2ed3c3',
+   feats:[
+     ['extra','Extra tickets','+5',true],
+     ['resell','Resell tickets','4x',true],
+     ['early','Early ticket access','12h',true],
+     ['arrowup','Super deals discounts','check',true],
+     ['netflix','Netflix discount','10%',true],
+   ]},
+  {key:'black', name:'Black', sub:'The ultimate experience', seal:'../assets/seal_black.png',
+   price:10000, old:15000, black:true, accent:'#ff2c79',
+   feats:[
+     ['extra','Extra tickets','+10',true],
+     ['resell','Resell tickets','5x',true],
+     ['early','Early ticket access','48h',true],
+     ['arrowup','Super deals discounts','check',true],
+     ['netflix','Netflix discount','10%',true],
+   ]},
+];
+const fmt = n => n.toLocaleString('en-US');
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let annually = true;
+
+/* count-up / roll a number in place (cancels any in-flight roll on the element) */
+function rollNumber(el, from, to, dur){
+  if(!el) return;
+  if(el._raf) cancelAnimationFrame(el._raf);
+  if(REDUCE || from === to){ el.textContent = fmt(to); return; }
+  dur = dur || 550;
+  const t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - t, 3); // ease-out cubic
+    el.textContent = fmt(Math.round(from + (to - from) * e));
+    if(t < 1) el._raf = requestAnimationFrame(step);
+    else el._raf = null;
+  };
+  el._raf = requestAnimationFrame(step);
+}
+
+function renderPlans(){
+  const grid = document.getElementById('plansGrid');
+  grid.innerHTML = PLANS.map(p=>{
+    const mult = annually ? 1 : 2;
+    const feats = p.feats.map(f=>{
+      const val = f[2]==='check' ? icon('check') : f[2]==='-' ? '-' : f[2];
+      return '<div class="feat'+(f[3]?'':' off')+'">'+icon(f[0])+'<span class="lbl">'+f[1]+'</span><span class="val">'+val+'</span></div>';
+    }).join('');
+    return '<article class="plan'+(p.black?' black':'')+'" style="--accent:'+p.accent+'">'
+      +(p.black?'<div class="most-value"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6 14.9 8.6l6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.8 3-1-6.4L.6 9.5l6.4-.9L12 2.6Z"/></svg>Most value</div>':'')
+      +'<img class="seal" src="'+p.seal+'" alt="" />'
+      +'<h3>'+p.name+'</h3><div class="sub">'+p.sub+'</div>'
+      +'<div class="price-row">'+riyal()+'<span class="amount">'+fmt(p.price*mult)+'</span><span class="per">/ month</span></div>'
+      +'<div class="old-row">'+riyal()+'<span class="old">'+fmt(p.old*mult)+'</span><span class="off">20% off</span></div>'
+      +'<button class="btn-sub">Subscribe</button>'
+      +'<div class="feats">'+feats+'</div></article>';
+  }).join('');
+}
+/* spotlight: cursor-follow glow (fine pointers only; no pointer → no glow) */
+(function(){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const grid = document.getElementById('plansGrid');
+  grid.classList.add('spotlight');
+  // delegated so it survives re-renders from the billing toggle
+  grid.addEventListener('pointermove', e=>{
+    const card = e.target.closest('.plan');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left)+'px');
+    card.style.setProperty('--my', (e.clientY - r.top)+'px');
+  });
+})();
+
+document.getElementById('btnMonthly').addEventListener('click',e=>{annually=false;syncToggle();});
+document.getElementById('btnAnnually').addEventListener('click',e=>{annually=true;syncToggle();});
+let curMult = 1; // annual shown by default
+function syncToggle(){
+  document.getElementById('btnMonthly').classList.toggle('on',!annually);
+  document.getElementById('btnAnnually').classList.toggle('on',annually);
+  document.getElementById('btnMonthly').setAttribute('aria-selected',!annually);
+  document.getElementById('btnAnnually').setAttribute('aria-selected',annually);
+  document.getElementById('billingToggle').classList.toggle('annual',annually);
+  // roll prices in place instead of re-rendering, so the numbers count up/down
+  const mult = annually ? 1 : 2;
+  if(mult === curMult) return;
+  document.querySelectorAll('#plansGrid .plan').forEach((card,i)=>{
+    const p = PLANS[i]; if(!p) return;
+    rollNumber(card.querySelector('.amount'), p.price*curMult, p.price*mult);
+    rollNumber(card.querySelector('.old'),    p.old*curMult,   p.old*mult);
+  });
+  curMult = mult;
+}
+renderPlans();
+
+/* ---------- comparison table ---------- */
+const COLS = [
+  {name:'Basic', seal:'../assets/seal_basic.png', free:true},
+  {name:'Riyadh Season', seal:'../assets/seal_riyadh.png', price:10},
+  {name:'Gold', seal:'../assets/seal_gold.png', price:200},
+  {name:'Diamond', seal:'../assets/seal_diamond.png', price:2000},
+  {name:'Black', seal:'../assets/seal_black.png', price:10000},
+];
+const ROWS = [
+  ['extra','Ticket allowance', ['5','5','7','10','20']],
+  ['extra','Extra tickets', ['-','+1','+2','+5','+10']],
+  ['resell','Resell tickets', ['Up to 1.5x','Up to 1.5x','Up to 3x','Up to 4x','Up to 5x']],
+  ['early','Early ticket access', ['-','-','1h','12h','48h']],
+  ['arrowup','Super deals discounts', ['-','-','check','check','check']],
+  ['netflix','Netflix discount', ['-','-','10%','10%','10%']],
+  ['fasttrack','Fast track', ['-','-','-','check','check']],
+  ['skipqueue','Skip online queue', ['-','-','-','check','check']],
+  ['arrowup','Ticket upgrades', ['-','-','-','check','check']],
+];
+(function(){
+  const t = document.getElementById('compareTable');
+  let html = '<thead><tr><th style="width:22%"></th>';
+  COLS.forEach(c=>{
+    html += '<th class="col-head"><img src="'+c.seal+'" alt="" /><div class="pname">'+c.name+'</div>'
+      + (c.free ? '<div class="free">Free</div><button class="btn-current">Current</button>'
+                : '<div class="pprice">'+riyal()+'<b>'+fmt(c.price)+'</b><span>/ month</span></div><button class="btn-sub">Subscribe</button>')
+      + '</th>';
+  });
+  html += '</tr></thead><tbody>';
+  ROWS.forEach(r=>{
+    html += '<tr><td class="rowlbl">'+icon(r[0])+r[1]+'</td>';
+    r[2].forEach(v=>{
+      html += '<td>'+(v==='check'?icon('check'):v==='-'?'<span class="dash">-</span>':v)+'</td>';
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  t.innerHTML = html;
+})();
+
+/* ---------- discount tiles: infinite logo marquee ---------- */
+(function(){
+  const rows = [
+    {el: document.getElementById('tileRow1'), brands: [1,2,3,4,5,6,7,8]},
+    {el: document.getElementById('tileRow2'), brands: [9,4,7,2,8,5,1,6]},
+  ];
+  rows.forEach(r=>{
+    const set = r.brands.map(b=>'<div class="tile"><img src="../assets/brand'+b+'.png" alt="Partner brand" /></div>').join('');
+    // content duplicated once; the loop translates exactly -50%, so the seam is invisible
+    r.el.innerHTML = '<div class="marquee-track">'+set+'<div style="display:contents" aria-hidden="true">'+set+'</div></div>';
+  });
+})();
+
+/* ---------- stars ---------- */
+document.getElementById('starRamp').innerHTML =
+  star(15,'dim')+star(22)+star(30)+star(22)+star(15,'dim');
+document.querySelectorAll('.stars').forEach(el=>{
+  el.innerHTML = star(15).repeat(+el.dataset.stars);
+});
+
+/* ---------- FAQ accordion (exclusive: opening one closes the rest) ---------- */
+const faqItems = [...document.querySelectorAll('.faq-item')];
+faqItems.forEach(item=>{
+  const q = item.querySelector('.faq-q'), a = item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open = item.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight+'px' : '0';
+    if(open) faqItems.forEach(other=>{
+      if(other !== item && other.classList.contains('open')){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = '0';
+      }
+    });
+  });
+});
+
+/* ---------- scroll-stacking deal cards ---------- */
+(function(){
+  const stack = document.querySelector('.deals-stack');
+  if(!stack) return;
+  const cards = [...stack.querySelectorAll(':scope > .deal')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // fallback: keep the normal flowing layout for reduced motion or narrow screens
+  if(cards.length < 2 || reduce || !matchMedia('(min-width:900px)').matches) return;
+
+  cards.forEach(c => c.removeAttribute('data-reveal')); // reveal transitions would fight the scale transform
+  stack.classList.add('stacked');
+
+  const T = 110;            // sticky top (matches --stack-top)
+  const GAP = 0.42;         // matches the 42vh slot spacing
+  let tops = [], vh = innerHeight;
+
+  // natural document position of each card's slot, cached — a stuck card's live
+  // rect freezes at the sticky offset, so it can't be used for progress
+  function measure(){
+    vh = innerHeight;
+    let y = stack.getBoundingClientRect().top + scrollY; // container never sticks; its rect is its flow position
+    tops = cards.map((c, i) => {
+      if(i > 0) y += vh * GAP;
+      const t = y; y += c.offsetHeight; return t;
+    });
+  }
+
+  let active = false, ticking = false;
+  function update(){
+    ticking = false;
+    const sy = scrollY;
+    for(let i = 0; i < cards.length - 1; i++){
+      // p: 0 when the next card's top enters the viewport bottom, 1 when it reaches the sticky line
+      const p = Math.min(1, Math.max(0, ((sy + vh) - tops[i+1]) / Math.max(1, vh - T)));
+      cards[i].style.transform = 'scale(' + (1 - 0.1 * p).toFixed(4) + ')';
+      cards[i].style.filter = 'brightness(' + (1 - 0.5 * p).toFixed(3) + ')';
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+
+  // pause while the stack is off-screen
+  const io = new IntersectionObserver(entries => {
+    const on = entries[0].isIntersecting;
+    if(on && !active){ active = true; addEventListener('scroll', onScroll, {passive:true}); onScroll(); }
+    else if(!on && active){ active = false; removeEventListener('scroll', onScroll); }
+  });
+  io.observe(stack);
+
+  addEventListener('resize', () => { measure(); onScroll(); });
+  measure(); update();
+})();
+
+
+/* ---------- LightRays hero background (React Bits port, raw WebGL — no deps) ---------- */
+(function(){
+  if(REDUCE) return; // fallback: static vignette
+  const host = document.querySelector('.hero-rays');
+  if(!host) return;
+  const OPTS = {
+    raysOrigin:'top-center', raysColor:'#ff2c79', raysSpeed:1.2,
+    lightSpread:0.9, rayLength:1.3, pulsating:false, fadeDistance:1.0,
+    saturation:1.0, followMouse:true, mouseInfluence:0.15,
+    noiseAmount:0.06, distortion:0.04
+  };
+  const hexToRgb = h => {
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
+    return m ? [parseInt(m[1],16)/255, parseInt(m[2],16)/255, parseInt(m[3],16)/255] : [1,1,1];
+  };
+  const getAnchorAndDir = (origin, w, h) => {
+    const o = 0.2;
+    switch(origin){
+      case 'top-left': return {anchor:[0,-o*h], dir:[0,1]};
+      case 'top-right': return {anchor:[w,-o*h], dir:[0,1]};
+      case 'left': return {anchor:[-o*w,.5*h], dir:[1,0]};
+      case 'right': return {anchor:[(1+o)*w,.5*h], dir:[-1,0]};
+      case 'bottom-left': return {anchor:[0,(1+o)*h], dir:[0,-1]};
+      case 'bottom-center': return {anchor:[.5*w,(1+o)*h], dir:[0,-1]};
+      case 'bottom-right': return {anchor:[w,(1+o)*h], dir:[0,-1]};
+      default: return {anchor:[.5*w,-o*h], dir:[0,1]};
+    }
+  };
+
+  const canvas = document.createElement('canvas');
+  host.appendChild(canvas);
+  const gl = canvas.getContext('webgl', {alpha:true, premultipliedAlpha:false});
+  if(!gl){ host.remove(); return; }
+
+  const VERT = 'attribute vec2 position;varying vec2 vUv;void main(){vUv=position*0.5+0.5;gl_Position=vec4(position,0.0,1.0);}';
+  const FRAG = `precision highp float;
+uniform float iTime;
+uniform vec2  iResolution;
+uniform vec2  rayPos;
+uniform vec2  rayDir;
+uniform vec3  raysColor;
+uniform float raysSpeed;
+uniform float lightSpread;
+uniform float rayLength;
+uniform float pulsating;
+uniform float fadeDistance;
+uniform float saturation;
+uniform vec2  mousePos;
+uniform float mouseInfluence;
+uniform float noiseAmount;
+uniform float distortion;
+varying vec2 vUv;
+float noise(vec2 st){
+  return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+}
+float rayStrength(vec2 raySource, vec2 rayRefDirection, vec2 coord,
+                  float seedA, float seedB, float speed){
+  vec2 sourceToCoord = coord - raySource;
+  vec2 dirNorm = normalize(sourceToCoord);
+  float cosAngle = dot(dirNorm, rayRefDirection);
+  float distortedAngle = cosAngle + distortion * sin(iTime * 2.0 + length(sourceToCoord) * 0.01) * 0.2;
+  float spreadFactor = pow(max(distortedAngle, 0.0), 1.0 / max(lightSpread, 0.001));
+  float distance = length(sourceToCoord);
+  float maxDistance = iResolution.x * rayLength;
+  float lengthFalloff = clamp((maxDistance - distance) / maxDistance, 0.0, 1.0);
+  float fadeFalloff = clamp((iResolution.x * fadeDistance - distance) / (iResolution.x * fadeDistance), 0.5, 1.0);
+  float pulse = pulsating > 0.5 ? (0.8 + 0.2 * sin(iTime * speed * 3.0)) : 1.0;
+  float baseStrength = clamp(
+    (0.45 + 0.15 * sin(distortedAngle * seedA + iTime * speed)) +
+    (0.3 + 0.2 * cos(-distortedAngle * seedB + iTime * speed)),
+    0.0, 1.0
+  );
+  return baseStrength * lengthFalloff * fadeFalloff * spreadFactor * pulse;
+}
+void mainImage(out vec4 fragColor, in vec2 fragCoord){
+  vec2 coord = vec2(fragCoord.x, iResolution.y - fragCoord.y);
+  vec2 finalRayDir = rayDir;
+  if(mouseInfluence > 0.0){
+    vec2 mouseScreenPos = mousePos * iResolution.xy;
+    vec2 mouseDirection = normalize(mouseScreenPos - rayPos);
+    finalRayDir = normalize(mix(rayDir, mouseDirection, mouseInfluence));
+  }
+  vec4 rays1 = vec4(1.0) * rayStrength(rayPos, finalRayDir, coord, 36.2214, 21.11349, 1.5 * raysSpeed);
+  vec4 rays2 = vec4(1.0) * rayStrength(rayPos, finalRayDir, coord, 22.3991, 18.0234, 1.1 * raysSpeed);
+  fragColor = rays1 * 0.5 + rays2 * 0.4;
+  if(noiseAmount > 0.0){
+    float n = noise(coord * 0.01 + iTime * 0.1);
+    fragColor.rgb *= (1.0 - noiseAmount + noiseAmount * n);
+  }
+  float brightness = 1.0 - (coord.y / iResolution.y);
+  fragColor.x *= 0.1 + brightness * 0.8;
+  fragColor.y *= 0.3 + brightness * 0.6;
+  fragColor.z *= 0.5 + brightness * 0.5;
+  if(saturation != 1.0){
+    float gray = dot(fragColor.rgb, vec3(0.299, 0.587, 0.114));
+    fragColor.rgb = mix(vec3(gray), fragColor.rgb, saturation);
+  }
+  fragColor.rgb *= raysColor;
+}
+void main(){
+  vec4 color;
+  mainImage(color, gl_FragCoord.xy);
+  gl_FragColor = color;
+}`;
+  function shader(type, src){
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src); gl.compileShader(sh);
+    return sh;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ host.remove(); return; }
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'position');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const U = {};
+  ['iTime','iResolution','rayPos','rayDir','raysColor','raysSpeed','lightSpread','rayLength',
+   'pulsating','fadeDistance','saturation','mousePos','mouseInfluence','noiseAmount','distortion']
+    .forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  gl.uniform3fv(U.raysColor, hexToRgb(OPTS.raysColor));
+  gl.uniform1f(U.raysSpeed, OPTS.raysSpeed);
+  gl.uniform1f(U.lightSpread, OPTS.lightSpread);
+  gl.uniform1f(U.rayLength, OPTS.rayLength);
+  gl.uniform1f(U.pulsating, OPTS.pulsating ? 1 : 0);
+  gl.uniform1f(U.fadeDistance, OPTS.fadeDistance);
+  gl.uniform1f(U.saturation, OPTS.saturation);
+  gl.uniform2f(U.mousePos, .5, .5);
+  gl.uniform1f(U.mouseInfluence, OPTS.mouseInfluence);
+  gl.uniform1f(U.noiseAmount, OPTS.noiseAmount);
+  gl.uniform1f(U.distortion, OPTS.distortion);
+
+  function placement(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = host.clientWidth, h = host.clientHeight;
+    canvas.width = Math.max(1, w * dpr); canvas.height = Math.max(1, h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(U.iResolution, canvas.width, canvas.height);
+    const {anchor, dir} = getAnchorAndDir(OPTS.raysOrigin, canvas.width, canvas.height);
+    gl.uniform2f(U.rayPos, anchor[0], anchor[1]);
+    gl.uniform2f(U.rayDir, dir[0], dir[1]);
+  }
+  new ResizeObserver(placement).observe(host);
+  placement();
+
+  const mouse = {x:.5, y:.5}, smooth = {x:.5, y:.5};
+  if(OPTS.followMouse && matchMedia('(hover: hover) and (pointer: fine)').matches){
+    addEventListener('mousemove', e=>{
+      const r = host.getBoundingClientRect();
+      mouse.x = (e.clientX - r.left) / r.width;
+      mouse.y = (e.clientY - r.top) / r.height;
+    }, {passive:true});
+  }
+
+  let raf = null;
+  function frame(t){
+    gl.uniform1f(U.iTime, t * 0.001);
+    if(OPTS.followMouse && OPTS.mouseInfluence > 0){
+      const k = 0.92;
+      smooth.x = smooth.x * k + mouse.x * (1 - k);
+      smooth.y = smooth.y * k + mouse.y * (1 - k);
+      gl.uniform2f(U.mousePos, smooth.x, smooth.y);
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es => {
+    if(es[0].isIntersecting){ if(!raf) raf = requestAnimationFrame(frame); }
+    else if(raf){ cancelAnimationFrame(raf); raf = null; }
+  }, {threshold:.05}).observe(host);
+})();
+
+/* ---------- craft layer: grain, progress, cursor, magnetic, tilt, titles ---------- */
+(function(){
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // film grain + scroll progress
+  const grain = document.createElement('div'); grain.className='grain'; grain.setAttribute('aria-hidden','true');
+  const bar = document.createElement('div'); bar.className='progress'; bar.setAttribute('aria-hidden','true');
+  document.body.append(grain, bar);
+  const paint = ()=>{
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max>0 ? Math.min(1, scrollY/max) : 0) + ')';
+  };
+  addEventListener('scroll', paint, {passive:true});
+  paint();
+
+  // masked word-reveal on section titles (skips titles with nested markup)
+  if(!REDUCE){
+    document.querySelectorAll('.sec-head h2, .deals-head h2, .pricing-head h2').forEach(h=>{
+      if(h.childElementCount) return;
+      h.innerHTML = h.textContent.trim().split(/\s+/).map((w,i)=>
+        '<span class="w"><span class="wi" style="transition-delay:'+(0.08 + i*0.07).toFixed(2)+'s">'+w+'</span></span>'
+      ).join(' ');
+    });
+  }
+
+  // duplicate the review track once so the -50% marquee loop is seamless
+  const rTrack = document.querySelector('.review-track');
+  if(rTrack) rTrack.innerHTML += '<div style="display:contents" aria-hidden="true">' + rTrack.innerHTML + '</div>';
+
+  if(!FINE) return; // touch devices: none of the pointer craft below
+
+  // custom cursor: instant dot + lagging ring, grows over interactive elements
+  if(!REDUCE){
+    document.body.classList.add('cc');
+    const dot = document.createElement('div'); dot.className='cur-dot';
+    const ring = document.createElement('div'); ring.className='cur-ring';
+    document.body.append(dot, ring);
+    let mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+    addEventListener('pointermove', e=>{ mx=e.clientX; my=e.clientY;
+      if(!document.body.classList.contains('cc-live')){ rx=mx; ry=my; document.body.classList.add('cc-live'); }
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+    }, {passive:true});
+    (function loop(){ rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+      ring.style.left=rx+'px'; ring.style.top=ry+'px';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('pointerover', e=>{
+      document.body.classList.toggle('cc-hover', !!e.target.closest('a,button'));
+    }, {passive:true});
+  }
+
+  // magnetic primary CTAs
+  document.querySelectorAll('.btn-hero-solid,.btn-brand').forEach(btn=>{
+    btn.addEventListener('pointermove', e=>{
+      const r = btn.getBoundingClientRect();
+      const dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
+      btn.style.transform = 'translate('+(dx*.18).toFixed(1)+'px,'+(dy*.22).toFixed(1)+'px)';
+    });
+    btn.addEventListener('pointerleave', ()=>{ btn.style.transform=''; });
+  });
+
+  // 3D tilt on perk cards
+  if(!REDUCE){
+    document.querySelectorAll('.perk').forEach(card=>{
+      card.addEventListener('pointermove', e=>{
+        const r = card.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+        card.style.transform = 'perspective(700px) rotateX('+(py*-6).toFixed(2)+'deg) rotateY('+(px*8).toFixed(2)+'deg) translateY(-2px)';
+      });
+      card.addEventListener('pointerleave', ()=>{ card.style.transform=''; });
+    });
+  }
+})();
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+/* hero: staggered reveal on load (badge → pill → headline → CTA) */
+document.querySelectorAll('.hero [data-reveal]').forEach((el,i)=>{
+  io.unobserve(el);
+  el.style.transitionDelay = (0.1 + i*0.16)+'s';
+  el.addEventListener('transitionend', ()=>{ el.style.transitionDelay=''; }, {once:true});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared/fx.js"></script>
+<script src="a-motion.js"></script>
+</body>
+</html>

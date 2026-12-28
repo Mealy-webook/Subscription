@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WBK+ — Direction E · Swiss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f7f6f8;--ink:#121116;--mute:#6c6a73;--faint:#dedce2;--pink:#ff2c79;
+  --f:'Schibsted Grotesk',system-ui,sans-serif;--gut:clamp(16px,2.6vw,40px);
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+::selection{background:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);padding:0 var(--gut)}
+.lab{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lab b{color:var(--pink);font-weight:600}
+.big{font-weight:800;letter-spacing:-.045em;line-height:.86}
+
+/* text roll on hover: each label is stacked twice and slides */
+.roll{display:inline-block;overflow:hidden;vertical-align:top;line-height:1.2;height:1.2em}
+.roll span{display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+a:hover .roll span,button:hover .roll span{transform:translateY(-100%)}
+.ul{position:relative}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.ul:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .grid{align-items:center;height:64px}
+.mark{grid-column:1/4;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.mark i{font-style:normal;color:var(--pink)}
+header nav{grid-column:5/10;display:flex;gap:28px;font-size:14.5px;font-weight:500}
+.hbtn{grid-column:10/13;justify-self:end;display:inline-flex;gap:8px;padding:11px 18px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14.5px}
+@media(max-width:800px){header nav{display:none}.hbtn{grid-column:7/13}}
+
+/* hero */
+.hero{min-height:calc(100svh - 64px);padding-top:clamp(40px,8vh,90px);padding-bottom:var(--gut);align-content:space-between;row-gap:40px}
+.hero .facts{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gut)}
+.hero .facts div{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.hero .facts b{font-weight:700}
+.hero h1{grid-column:1/13;font-size:clamp(64px,13.6vw,240px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln span{display:inline-block}
+.hero h1 .dot{color:var(--pink)}
+.hero .foot{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:end}
+.hero .foot p{grid-column:1/6;font-size:clamp(17px,1.5vw,21px);line-height:1.4}
+.hero .foot .price{grid-column:7/10;font-size:15px}
+.hero .foot .price b{display:block;font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cta-sq{grid-column:10/13;justify-self:end;display:inline-flex;align-items:center;gap:14px;padding:20px 26px;background:var(--pink);color:#fff;font-weight:700;font-size:17px}
+.cta-sq .arr{transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.cta-sq:hover .arr{transform:translateX(6px)}
+@media(max-width:800px){.hero .facts{grid-template-columns:1fr 1fr;row-gap:18px}.hero .foot p,.hero .foot .price,.cta-sq{grid-column:1/13;justify-self:start;margin-top:18px}}
+
+/* numbers: each benefit is its number */
+.nums{padding-top:clamp(80px,14vh,160px)}
+.sec-top{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);margin-bottom:clamp(30px,6vh,64px)}
+.sec-top .lab{grid-column:1/4}
+.sec-top h2{grid-column:4/11;font-size:clamp(34px,4.4vw,68px);font-weight:800;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+.num{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:end;padding:18px 0;border-top:2px solid var(--ink);cursor:default}
+.num:last-of-type{border-bottom:2px solid var(--ink)}
+.num .n{grid-column:1/8;font-size:clamp(90px,17vw,300px);overflow:hidden;font-variant-numeric:tabular-nums;transition:color .35s}
+.num .n span{display:inline-block}
+.num:hover .n{color:var(--pink)}
+.num .t{grid-column:8/13;padding-bottom:clamp(14px,2.4vw,36px)}
+.num .t h3{font-size:clamp(22px,2.2vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.num .t p{color:var(--mute);margin-top:8px;max-width:34ch}
+@media(max-width:800px){.num .n,.num .t{grid-column:1/13}}
+
+/* deals */
+.deals{padding-top:clamp(100px,16vh,180px)}
+.dcol{grid-column:span 4;display:flex;flex-direction:column;gap:16px}
+.dcol .m{aspect-ratio:4/5;overflow:hidden;background:var(--faint)}
+.dcol .m img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dcol:hover .m img{filter:none;transform:scale(1.04)}
+.dcol .k{display:flex;justify-content:space-between;align-items:baseline}
+.dcol h3{font-size:clamp(22px,1.9vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.dcol p{color:var(--mute)}
+.dcol a{font-weight:600;align-self:flex-start}
+@media(max-width:800px){.dcol{grid-column:1/13;margin-bottom:40px}}
+
+/* brands */
+.brands{padding-top:clamp(100px,16vh,180px)}
+.bgrid{grid-column:1/13;display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.bgrid div{background:var(--paper);aspect-ratio:1;display:grid;place-items:center;transition:background .3s}
+.bgrid img{width:62%;height:62%;object-fit:contain;filter:grayscale(1);transition:filter .3s,transform .5s cubic-bezier(.7,0,.2,1)}
+.bgrid div:hover{background:#fff}
+.bgrid div:hover img{filter:none;transform:scale(1.08)}
+@media(max-width:800px){.bgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* plans */
+.plans{padding-top:clamp(100px,16vh,180px)}
+.bill{grid-column:1/13;display:flex;gap:28px;margin-bottom:28px;font-size:17px;font-weight:600}
+.bill button{color:var(--mute);padding-bottom:4px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.bill button.on{color:var(--ink);border-color:var(--pink)}
+.bill small{color:var(--pink);font-weight:700}
+.pcol{grid-column:span 3;border-top:2px solid var(--ink);padding:22px 20px 26px;display:flex;flex-direction:column;gap:6px;transition:background .35s,color .35s;margin:0 calc(var(--gut) / -2)}
+.pcol:hover,.pcol.top{background:var(--ink);color:var(--paper)}
+.pcol.top:hover{background:var(--pink)}
+.pcol .nm{font-size:22px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.pcol .nm img{width:30px;height:30px}
+.pcol .tg{color:inherit;opacity:.6;font-size:14px}
+.pcol .pr{margin:30px 0 4px;font-size:clamp(48px,4.6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums}
+.pcol .pr small{font-size:15px;font-weight:600;letter-spacing:0;opacity:.6;margin-left:6px}
+.pcol .cur{font-size:13px;font-weight:600;opacity:.6}
+.pcol ul{list-style:none;margin:24px 0 28px;display:flex;flex-direction:column}
+.pcol li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14.5px}
+.pcol li.off{opacity:.35}
+.pcol .go{margin-top:auto;display:flex;justify-content:space-between;font-weight:700;padding-top:14px;border-top:2px solid currentColor}
+@media(max-width:1000px){.pcol{grid-column:span 6;margin-bottom:24px}}
+@media(max-width:600px){.pcol{grid-column:1/13}}
+
+/* compare */
+.cmp{padding-top:clamp(80px,12vh,140px)}
+.cwrap{grid-column:1/13;overflow-x:auto}
+.cwrap table{width:100%;min-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cwrap th,.cwrap td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--faint);font-size:15px}
+.cwrap th{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid var(--ink)}
+.cwrap td:first-child{font-weight:600}
+.cwrap tbody tr{transition:background .2s}
+.cwrap tbody tr:hover{background:#fff}
+.cwrap .y{color:var(--pink);font-weight:700}
+
+/* reviews */
+.rev{padding-top:clamp(100px,16vh,180px)}
+.rq{grid-column:span 4;display:flex;flex-direction:column;gap:22px;padding-top:20px;border-top:2px solid var(--ink)}
+.rq .i{font-size:13px;font-weight:600;color:var(--pink)}
+.rq q{font-size:clamp(22px,1.9vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;quotes:"“" "”"}
+.rq .who{margin-top:auto;font-size:14.5px}
+.rq .who b{display:block}
+.rq .who span{color:var(--mute)}
+@media(max-width:800px){.rq{grid-column:1/13;margin-bottom:36px}}
+
+/* faq */
+.faq{padding-top:clamp(100px,16vh,180px)}
+.qa{grid-column:4/13;border-top:2px solid var(--ink)}
+.qa:last-child{border-bottom:2px solid var(--ink)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:20px;padding:22px 0;text-align:left;font-size:clamp(19px,1.6vw,24px);font-weight:600;letter-spacing:-.015em}
+.qa .pm{position:relative;width:18px;height:18px;flex:0 0 auto;margin-top:5px}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;background:currentColor;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.qa .pm::before{left:0;right:0;top:8px;height:2px}
+.qa .pm::after{top:0;bottom:0;left:8px;width:2px}
+.qa.open .pm::after{transform:scaleY(0)}
+.qa.open button{color:var(--pink)}
+.qa .a{height:0;overflow:hidden;transition:height .5s cubic-bezier(.7,0,.2,1)}
+.qa .a p{padding:0 0 24px;color:var(--mute);max-width:60ch;font-size:17px}
+@media(max-width:800px){.qa{grid-column:1/13}}
+
+/* closing block */
+.close{margin-top:clamp(100px,16vh,180px);background:var(--pink);color:#fff;padding-top:clamp(60px,10vh,110px);padding-bottom:clamp(40px,6vh,64px);row-gap:48px}
+.close h2{grid-column:1/13;font-size:clamp(64px,12vw,220px)}
+.close h2 .ln{display:block;overflow:hidden}
+.close h2 .ln span{display:inline-block}
+.close p{grid-column:1/6;font-size:clamp(17px,1.5vw,21px)}
+.close .cta-sq{grid-column:10/13;background:var(--ink)}
+@media(max-width:800px){.close p,.close .cta-sq{grid-column:1/13;justify-self:start}}
+footer{padding:22px var(--gut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+
+@media (prefers-reduced-motion: reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header><div class="grid">
+  <a class="mark" href="#">webook<i>+</i></a>
+  <nav><a class="ul" href="#benefits">Benefits</a><a class="ul" href="#deals">Partners</a><a class="ul" href="#plans">Plans</a><a class="ul" href="#faq">FAQ</a></nav>
+  <a class="hbtn" href="#plans"><span class="roll"><span>Join WBK+</span><span>Join WBK+</span></span></a>
+</div></header>
+
+<main>
+<section class="hero grid">
+  <div class="facts">
+    <div class="lab">WBK+ <b>Membership</b></div>
+    <div>Up to <b>10 extra</b> tickets per event</div>
+    <div>Booking opens up to <b>48 hours</b> early</div>
+    <div>Trusted by <b>10,000+</b> members</div>
+  </div>
+  <h1 class="big" aria-label="Members get more.">
+    <span class="ln" aria-hidden="true"><span>Members</span></span>
+    <span class="ln" aria-hidden="true"><span>get more<span class="dot">.</span></span></span>
+  </h1>
+  <div class="foot">
+    <p>One membership for everything you book on webook.com — more tickets, earlier access, bigger resale limits and partner deals.</p>
+    <div class="price lab">From<b>SAR 10 / mo</b></div>
+    <a class="cta-sq" href="#plans">Choose a plan <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section class="nums grid" id="benefits">
+  <div class="sec-top"><span class="lab">Benefits</span><h2>Four numbers that change how you book.</h2></div>
+  <div class="num"><div class="n big" data-count="10" data-pre="+" data-post="">+10</div><div class="t"><h3>Extra tickets</h3><p>Book up to ten more than the standard limit, so nobody gets left out.</p></div></div>
+  <div class="num"><div class="n big" data-count="48" data-pre="" data-post="h">48h</div><div class="t"><h3>Priority access</h3><p>Booking opens up to 48 hours before general sale. Skip the queue.</p></div></div>
+  <div class="num"><div class="n big" data-count="5" data-pre="" data-post="×">5×</div><div class="t"><h3>Resale earnings</h3><p>Resell up to five times the standard limit — and keep more of every sale.</p></div></div>
+  <div class="num"><div class="n big" data-count="0" data-pre="" data-post="">Free</div><div class="t"><h3>Exclusive content</h3><p>Live streams and member-only content at no extra cost.</p></div></div>
+</section>
+
+<section class="deals grid" id="deals">
+  <div class="sec-top"><span class="lab">Partners</span><h2>Membership that reaches past the venue.</h2></div>
+  <div id="dealCols" style="display:contents"></div>
+</section>
+
+<section class="brands grid">
+  <div class="sec-top"><span class="lab">Extra discounts</span><h2>Members-only prices at partner brands, refreshed monthly.</h2></div>
+  <div class="bgrid" id="brands"></div>
+</section>
+
+<section class="plans grid" id="plans">
+  <div class="sec-top"><span class="lab">Plans</span><h2>Four tiers. Annual billing halves the price.</h2></div>
+  <div class="bill" role="tablist" aria-label="Billing period">
+    <button role="tab" aria-selected="false" data-b="m">Monthly</button>
+    <button role="tab" aria-selected="true" data-b="a" class="on">Annually <small>−50%</small></button>
+  </div>
+  <div id="planCols" style="display:contents"></div>
+</section>
+
+<section class="cmp grid">
+  <div class="sec-top"><span class="lab">Compare</span><h2>Every benefit, every tier.</h2></div>
+  <div class="cwrap"><table id="cmp"></table></div>
+</section>
+
+<section class="rev grid">
+  <div class="sec-top"><span class="lab">Members</span><h2>In their words.</h2></div>
+  <div id="revCols" style="display:contents"></div>
+</section>
+
+<section class="faq grid" id="faq">
+  <div class="sec-top"><span class="lab">Questions</span><h2>Answered.</h2></div>
+  <div id="faqRows" style="display:contents"></div>
+</section>
+
+<section class="close grid">
+  <h2 class="big" aria-label="Seven days free."><span class="ln" aria-hidden="true"><span>Seven days</span></span><span class="ln" aria-hidden="true"><span>free.</span></span></h2>
+  <p>Try any tier for a week. Cancel before the trial ends and pay nothing.</p>
+  <a class="cta-sq" href="#plans" id="closeBtn">Start the trial <span class="arr">→</span></a>
+</section>
+</main>
+<footer><span>webook.com · Licensed by Ministry of Tourism, license no. 73105116</span><span>© 2025 Webook.com</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared/fx.js"></script>
+<script src="shared/data.js"></script>
+<script>
+(function(){
+  gsap.registerPlugin(ScrollTrigger);
+  const {REDUCE} = FX, D = WBK, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  FX.initLenis();
+  const roll = t => `<span class="roll"><span>${t}</span><span>${t}</span></span>`;
+
+  $('#dealCols').innerHTML = D.deals.map((d, i) => `
+    <article class="dcol"><div class="m"><img src="${d.img}" alt="${d.brand}" /></div>
+      <div class="k"><span class="lab">${d.brand}</span><span class="lab">Partner deal</span></div>
+      <h3>${d.title}</h3><p>${d.body}</p><a class="ul" href="#">${d.cta} →</a></article>`).join('');
+  $('#brands').innerHTML = D.brands.map(b => `<div><img src="${b}" alt="Partner brand" /></div>`).join('');
+
+  let annual = true;
+  const li = (k, v) => `<li class="${v ? '' : 'off'}"><span>${k}</span><span>${v || '—'}</span></li>`;
+  $('#planCols').innerHTML = D.plans.map(p => `
+    <article class="pcol${p.top ? ' top' : ''}">
+      <span class="nm">${p.name}<img src="${p.seal}" alt="" /></span><span class="tg">${p.tag}</span>
+      <span class="pr"><span class="v" data-p="${p.price}">${D.fmt(p.price)}</span><small>/ mo</small></span><span class="cur">SAR, billed ${'<span class="bp">annually</span>'}</span>
+      <ul>${li('Extra tickets', p.extra)}${li('Resell up to', p.resell)}${li('Early access', p.early)}${li('Netflix discount', p.netflix)}</ul>
+      <a class="go" href="#">${roll('Choose ' + p.name)}<span>→</span></a>
+    </article>`).join('');
+  const cols = ['Basic', ...D.plans.map(p => p.name)];
+  $('#cmp').innerHTML = '<thead><tr><th>Benefit</th>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>'
+    + D.compare.map(([l, v]) => `<tr><td>${l}</td>${v.map(x => `<td class="${x === '✓' ? 'y' : ''}">${x}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('#revCols').innerHTML = D.reviews.map((r, i) => `
+    <figure class="rq"><span class="i">★★★★★</span><q>${r.quote}</q><figcaption class="who"><b>${r.name}</b><span>${r.plan}</span></figcaption></figure>`).join('');
+  $('#faqRows').innerHTML = D.faq.map(([q, a]) => `
+    <div class="qa"><button aria-expanded="false">${q}<span class="pm" aria-hidden="true"></span></button><div class="a"><p>${a}</p></div></div>`).join('');
+
+  $$('.qa').forEach(item => item.querySelector('button').addEventListener('click', () => {
+    const open = !item.classList.contains('open');
+    $$('.qa').forEach(o => { o.classList.remove('open'); o.querySelector('.a').style.height = '0px'; o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    if(open){ item.classList.add('open'); item.querySelector('.a').style.height = item.querySelector('p').offsetHeight + 'px'; item.querySelector('button').setAttribute('aria-expanded', 'true'); }
+  }));
+  $$('.bill button').forEach(b => b.addEventListener('click', () => {
+    const next = b.dataset.b === 'a';
+    if(next === annual) return;
+    annual = next;
+    $$('.bill button').forEach(x => { const on = (x.dataset.b === 'a') === annual; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    $$('.pcol .v').forEach(v => {
+      const p = +v.dataset.p, o = {n: annual ? p * 2 : p};
+      gsap.to(o, {n: annual ? p : p * 2, duration: REDUCE ? 0 : .6, ease: 'expo.out', onUpdate: () => { v.textContent = D.fmt(Math.round(o.n)); }});
+    });
+    $$('.pcol .bp').forEach(s => { s.textContent = annual ? 'annually' : 'monthly'; });
+  }));
+
+  if(REDUCE) return;
+
+  /* motion: restrained — text rises out of its line, numbers count, nothing loops */
+  gsap.from('.hero h1 .ln > span', {yPercent: 105, stagger: .12, duration: 1.3, ease: 'expo.out', delay: .1});
+  gsap.from('.hero .facts > div, .hero .foot > *', {y: 18, opacity: 0, stagger: .06, duration: 1, ease: 'expo.out', delay: .5});
+  $$('.sec-top').forEach(s => gsap.from(s.children, {y: 30, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out',
+    scrollTrigger: {trigger: s, start: 'top 85%', once: true}}));
+  $$('.num').forEach(row => {
+    const n = row.querySelector('.n'), to = +n.dataset.count;
+    const st = {trigger: row, start: 'top 85%', once: true};
+    gsap.fromTo(row, {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: st});
+    if(to){
+      const o = {v: 0};
+      gsap.to(o, {v: to, duration: 1.6, ease: 'expo.out', scrollTrigger: st, onUpdate: () => { n.textContent = n.dataset.pre + Math.round(o.v) + n.dataset.post; }});
+    }
+  });
+  gsap.from('.dcol', {y: 60, opacity: 0, stagger: .1, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: '#dealCols', start: 'top 80%', once: true}});
+  gsap.from('.bgrid div', {opacity: 0, stagger: {each: .04, from: 'random'}, duration: .6, scrollTrigger: {trigger: '.bgrid', start: 'top 85%', once: true}});
+  gsap.from('.pcol', {y: 40, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: {trigger: '.pcol', start: 'top 85%', once: true}});
+  gsap.from('.close h2 .ln > span', {yPercent: 105, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: '.close', start: 'top 70%', once: true}});
+  $('#closeBtn').addEventListener('click', e => FX.burstFrom(e.currentTarget, {count: 70, power: 10, colors: ['#121116', '#ffffff', '#ff2c79']}));
+})();
+</script>
+</body>
+</html>

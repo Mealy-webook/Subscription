@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WBK+ — Direction D · Member Pass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="d.css" />
+</head>
+<body>
+
+<header class="bar">
+  <a href="#"><img src="../assets/wbk_logo.png" alt="webook.com" /></a>
+  <span class="mono gate">GATE WBK+ · BOARDING NOW</span>
+  <a class="btn sm" href="#tiers">Get your pass</a>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">WBK+ · MEMBER PASS · SEASON 2026</span>
+    <h1 class="disp"><span class="ln">One pass.</span><span class="ln">Every event,</span><span class="ln pink">upgraded.</span></h1>
+    <p class="lead">Extra tickets, early entry, higher resale limits and partner deals — all carried on one membership, from SAR 10 a month.</p>
+    <div class="row">
+      <a class="btn" href="#tiers">Get your pass</a>
+      <span class="mono hint">↺ tap the pass to flip it</span>
+    </div>
+  </div>
+  <div class="hero-pass">
+    <div class="pass" id="heroPass" tabindex="0" role="button" aria-label="Member pass — press to flip"></div>
+  </div>
+  <div class="ticker mono" aria-hidden="true"><div class="tk-in" id="ticker"></div></div>
+</section>
+
+<!-- ================= PERKS: stubs ================= -->
+<section class="perks">
+  <div class="sec-h">
+    <span class="mono kicker">ADMISSION</span>
+    <h2 class="disp">What your pass admits</h2>
+    <p class="lead">Click a stub to punch it.</p>
+  </div>
+  <div class="stubs" id="stubs"></div>
+</section>
+
+<!-- ================= DEALS ================= -->
+<section class="deals">
+  <div class="sec-h">
+    <span class="mono kicker">PARTNERS</span>
+    <h2 class="disp">Partner perks, included</h2>
+  </div>
+  <div class="boarding" id="deals"></div>
+</section>
+
+<!-- ================= DISCOUNT TAPE ================= -->
+<section class="tape-wrap" aria-label="Members-only discounts at partner brands, refreshed monthly">
+  <div class="tape t1 mono"><div class="tape-in" id="tape1"></div></div>
+  <div class="brands"><div class="brands-in" id="brands"></div></div>
+  <div class="tape t2 mono"><div class="tape-in" id="tape2"></div></div>
+</section>
+
+<!-- ================= TIERS: print your pass ================= -->
+<section class="tiers" id="tiers">
+  <div class="sec-h">
+    <span class="mono kicker">TIERS</span>
+    <h2 class="disp">Choose your tier.<br />We'll print the pass.</h2>
+  </div>
+  <div class="tier-grid">
+    <div class="tier-list">
+      <div class="bill mono" role="tablist" aria-label="Billing period">
+        <button data-b="m" role="tab" aria-selected="false">MONTHLY</button>
+        <button data-b="a" role="tab" aria-selected="true" class="on">ANNUALLY · SAVE 50%</button>
+      </div>
+      <div id="tierRows" role="radiogroup" aria-label="Tier"></div>
+    </div>
+    <div class="printer">
+      <div class="slot" aria-hidden="true"><span class="mono">WBK+ PASS PRINTER</span><i class="led"></i></div>
+      <div class="tray"><div class="pass print" id="printPass"></div></div>
+      <a class="btn wide" href="#join" id="printBtn">Get the Black pass</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINE PRINT ================= -->
+<section class="fine">
+  <div class="sec-h">
+    <span class="mono kicker">FINE PRINT</span>
+    <h2 class="disp">Every tier, side by side</h2>
+  </div>
+  <div class="fine-wrap"><table class="mono" id="cmp"></table></div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="stands">
+  <div class="sec-h">
+    <span class="mono kicker">FROM THE STANDS</span>
+    <h2 class="disp">10,000+ members and counting</h2>
+  </div>
+  <div class="rv" id="reviews"></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="gate-q">
+  <div class="sec-h">
+    <span class="mono kicker">AT THE GATE</span>
+    <h2 class="disp">Questions before you board</h2>
+  </div>
+  <div class="qa-list" id="faq"></div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="join" id="join">
+  <div class="big-ticket">
+    <div class="bt-main">
+      <span class="mono kicker">ADMIT ONE · 7-DAY FREE TRIAL</span>
+      <h2 class="disp">Admit<br /><span class="pink">you.</span></h2>
+      <p class="lead">Seven days free. Cancel before the trial ends and pay nothing.</p>
+      <a class="btn" href="#tiers" id="joinBtn">Get your pass</a>
+    </div>
+    <div class="bt-stub mono" aria-hidden="true"><span>NO. <b id="joinNo">000001</b></span><span>WBK+</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="mono">
+  <img src="../assets/wbk_logo.png" alt="webook.com" />
+  <span>LICENSED BY MINISTRY OF TOURISM · LIC. 73105116</span>
+  <span>© 2025 WEBOOK.COM</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared/fx.js"></script>
+<script src="shared/data.js"></script>
+<script src="d.js"></script>
+</body>
+</html>

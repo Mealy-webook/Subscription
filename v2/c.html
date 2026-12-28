@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WBK+ — Direction C · Dimension</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070709;--ink:#f4f4f6;--mute:#9b9ba6;--dim:#5d5d68;
+  --pink:#ff2c79;--glass:rgba(22,22,28,.55);--line:rgba(255,255,255,.09);
+  --disp:'Unbounded',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{background:transparent;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+::selection{background:var(--pink);color:#fff}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fallback{position:fixed;left:50%;top:50%;width:min(46vw,420px);translate:-50% -50%;z-index:0;opacity:.9;display:none}
+.no-gl .fallback{display:block}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 45%,transparent 40%,rgba(7,7,9,.85) 100%)}
+main{position:relative;z-index:1}
+
+/* nav */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(16px,3vw,40px)}
+.topbar img{height:24px}
+.topbar nav{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(18,18,22,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.topbar nav a{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:color .2s,background .2s}
+.topbar nav a:hover,.topbar nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.pill-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:#fff;color:#0a0a0c;font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.pill-btn:hover{transform:scale(1.04)}
+.pill-btn.pink{background:var(--pink);color:#fff}
+@media(max-width:760px){.topbar nav{display:none}}
+
+section{position:relative;padding:0 clamp(16px,4vw,64px)}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
+h1,h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,72px)}
+.lead{color:var(--mute);font-size:clamp(16px,1.3vw,19px);max-width:44ch}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding-top:120px;padding-bottom:clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(44px,6.6vw,108px);grid-column:1/-1;align-self:start;max-width:11ch}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero .meta{display:flex;flex-direction:column;gap:22px}
+.hero .meta.r{align-items:flex-end;text-align:right}
+.hint{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.hint i{width:30px;height:1px;background:var(--dim);display:block}
+.ws{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.05em}
+.wi{display:inline-block}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.hero .meta.r{align-items:flex-start;text-align:left}}
+
+/* perks: list on the left, badge occupies the right */
+.perks{min-height:150vh;padding-top:18vh}
+.perks .col{max-width:560px}
+.perks ol{list-style:none;margin-top:48px;border-top:1px solid var(--line)}
+.perks li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.perks li img{width:56px;height:56px}
+.perks li b{display:block;font-family:var(--disp);font-size:clamp(20px,1.8vw,26px);text-transform:uppercase;letter-spacing:-.01em}
+.perks li span{color:var(--mute)}
+
+/* deals */
+.deals{padding-top:14vh;padding-bottom:16vh}
+.deals .head{display:flex;justify-content:flex-end;text-align:right}
+.deals .head>div{max-width:620px}
+.dgrid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.deal{border-radius:24px;overflow:hidden;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.deal:hover{transform:translateY(-8px)}
+.deal .m{aspect-ratio:3/2;overflow:hidden}
+.deal .m img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.deal:hover .m img{transform:scale(1.06)}
+.deal .t{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.deal .t img{height:24px;width:auto;align-self:flex-start}
+.deal h3{font-family:var(--disp);font-size:20px;text-transform:uppercase;line-height:1.1}
+.deal p{color:var(--mute);font-size:15px}
+.deal a{margin-top:auto;padding-top:12px;font-weight:700;font-size:14.5px;display:flex;gap:8px}
+.deal a span{transition:transform .3s}
+.deal:hover a span{transform:translateX(5px)}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+
+/* brands strip */
+.brands{padding:2vh 0 14vh;overflow:hidden}
+.brands .row{display:flex;gap:18px;width:max-content;animation:c-mq 40s linear infinite}
+.brands .row div{width:120px;height:120px;border-radius:24px;background:#fff;display:grid;place-items:center;flex:0 0 auto}
+.brands .row img{width:70%;height:70%;object-fit:contain}
+.brands:hover .row{animation-play-state:paused}
+@keyframes c-mq{to{transform:translateX(-50%)}}
+
+/* plans: the seal ring orbits behind */
+.plans{min-height:100vh;padding-top:16vh;padding-bottom:10vh;text-align:center}
+.plans h2{margin-top:10px}
+.bill{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;margin-top:30px;padding:5px;border-radius:999px;background:rgba(22,22,28,.7);border:1px solid var(--line)}
+.bill button{position:relative;z-index:1;padding:10px 22px;font-weight:700;font-size:14.5px;color:var(--mute);transition:color .25s}
+.bill button.on{color:#0a0a0c}
+.bill i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:#fff;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.bill.annual i{transform:translateX(100%)}
+.bill small{font-size:10.5px;font-weight:800;color:var(--pink);margin-left:6px}
+.pgrid{margin:48px auto 0;max-width:1240px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+.plan{position:relative;border-radius:24px;padding:26px 22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;gap:6px;transition:border-color .3s,transform .5s cubic-bezier(.22,1,.36,1)}
+.plan:hover{border-color:var(--a);transform:translateY(-6px)}
+.plan .nm{font-family:var(--disp);font-size:19px;text-transform:uppercase}
+.plan .tg{color:var(--mute);font-size:13.5px}
+.plan .pr{margin-top:18px;display:flex;align-items:baseline;gap:6px}
+.plan .pr img{width:16px;height:17px;align-self:center}
+.plan .pr b{font-family:var(--disp);font-size:30px;font-variant-numeric:tabular-nums}
+.plan .pr span{color:var(--dim);font-size:14px}
+.plan ul{list-style:none;margin:18px 0 22px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.plan li{display:flex;justify-content:space-between;color:var(--mute)}
+.plan li b{color:var(--ink)}
+.plan li.off{opacity:.35}
+.plan .pill-btn{justify-content:center;margin-top:auto}
+.plan.top{border-color:rgba(255,44,121,.45)}
+.plan.top .flag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}}
+
+/* compare */
+.cmp{padding:4vh 0 14vh}
+.cmp .wrap{max-width:1240px;margin:0 auto;overflow-x:auto;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.cmp table{width:100%;min-width:760px;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.cmp th,.cmp td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th{font-family:var(--disp);font-size:13px;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--mute)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp tbody tr{transition:background .2s}
+.cmp tbody tr:hover{background:rgba(255,255,255,.035)}
+.cmp .y{color:var(--pink);font-weight:800}
+
+/* reviews */
+.rev{padding:8vh 0 16vh}
+.rgrid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rcard{border-radius:24px;padding:30px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:22px}
+.rcard q{font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.35;quotes:"“" "”"}
+.rcard .who{display:flex;gap:12px;align-items:center;margin-top:auto}
+.rcard .who img,.rcard .who span{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.rcard .who span{display:grid;place-items:center;background:#7b49ff;font-weight:800;font-size:13px}
+.rcard .who b{display:block;font-size:15px}
+.rcard .who i{font-style:normal;color:var(--mute);font-size:13px}
+.stars{color:#ffe000;letter-spacing:3px;font-size:15px}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{padding:4vh 0 14vh;display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,80px);max-width:1240px;margin:0 auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font-weight:600;font-size:17px}
+.qa button i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;flex:0 0 auto;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
+.qa.open button i{transform:rotate(45deg);background:var(--pink);border-color:var(--pink)}
+.qa .a{height:0;overflow:hidden;transition:height .45s cubic-bezier(.22,1,.36,1)}
+.qa .a p{padding:0 0 24px;color:var(--mute);max-width:56ch}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* cta */
+.cta{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:22vh;padding-bottom:8vh}
+.cta h2{font-size:clamp(44px,8vw,140px);max-width:12ch;margin:0 auto}
+.cta .lead{margin:22px auto 34px}
+footer{position:relative;z-index:1;padding:32px clamp(16px,4vw,64px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:13.5px;background:var(--bg)}
+footer img{height:22px}
+
+/* section dots */
+.dots{position:fixed;right:clamp(12px,2vw,28px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:10px}
+.dots a{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s,transform .3s}
+.dots a.on{background:var(--pink);transform:scale(1.5)}
+@media(max-width:760px){.dots{display:none}}
+
+/* phones: the badge steps back once the hero is passed */
+#scene{transition:opacity .6s}
+@media(max-width:760px){body.deep #scene{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.brands .row{animation:none}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<img class="fallback" src="../assets/plus_badge.svg" alt="" />
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a href="#"><img src="../assets/wbk_logo.png" alt="webook.com" /></a>
+  <nav aria-label="Sections"><a href="#perks">Perks</a><a href="#deals">Deals</a><a href="#plans">Plans</a><a href="#faq">FAQ</a></nav>
+  <a class="pill-btn" href="#plans">Join WBK+</a>
+</header>
+<div class="dots" aria-hidden="true"><a href="#top"></a><a href="#perks"></a><a href="#deals"></a><a href="#plans"></a><a href="#cta"></a></div>
+
+<main>
+<section class="hero" id="top" data-pose="hero">
+  <h1 data-split>The badge that upgrades <em>every</em> booking</h1>
+  <div class="meta">
+    <span class="eyebrow">WBK+ membership</span>
+    <p class="lead">Extra tickets, first access, bigger resale limits and partner deals — from SAR 10 a month.</p>
+    <span class="hint"><i></i>Drag the badge · scroll to explore</span>
+  </div>
+  <div class="meta r">
+    <a class="pill-btn pink" href="#plans">Choose your plan →</a>
+    <span class="hint">Trusted by 10,000+ members</span>
+  </div>
+</section>
+
+<section class="perks" id="perks" data-pose="perks">
+  <div class="col">
+    <span class="eyebrow">What's inside</span>
+    <h2 data-split>Four upgrades, built in</h2>
+    <ol>
+      <li><img src="../assets/perk_ticket.png" alt="" /><div><b>Extra tickets</b><span>Up to 10 more than the standard limit.</span></div></li>
+      <li><img src="../assets/perk_rope.png" alt="" /><div><b>Priority access</b><span>Book up to 48 hours before everyone else.</span></div></li>
+      <li><img src="../assets/perk_projector.png" alt="" /><div><b>Exclusive content</b><span>Free live streams, for members only.</span></div></li>
+      <li><img src="../assets/perk_moneybag.png" alt="" /><div><b>Resale earnings</b><span>Resell up to 5x the standard limit.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="deals" id="deals" data-pose="deals">
+  <div class="head"><div>
+    <span class="eyebrow">Partner deals</span>
+    <h2 data-split>Your membership travels well</h2>
+  </div></div>
+  <div class="dgrid" id="dealGrid"></div>
+</section>
+<div class="brands" aria-label="Extra discounts at partner brands"><div class="row" id="brandRow"></div></div>
+
+<section class="plans" id="plans" data-pose="plans">
+  <span class="eyebrow">Plans</span>
+  <h2 data-split>Pick your orbit</h2>
+  <div class="bill annual" id="bill" role="tablist" aria-label="Billing period">
+    <i aria-hidden="true"></i>
+    <button role="tab" aria-selected="false" data-b="m">Monthly</button>
+    <button role="tab" aria-selected="true" data-b="a" class="on">Annually<small>−50%</small></button>
+  </div>
+  <div class="pgrid" id="planGrid"></div>
+</section>
+
+<section class="cmp" aria-label="Compare plans"><div class="wrap"><table id="cmp"></table></div></section>
+
+<section class="rev" data-pose="rev">
+  <span class="eyebrow">Members</span>
+  <h2 data-split>10,000 members can't be wrong</h2>
+  <div class="rgrid" id="revGrid"></div>
+</section>
+
+<section class="faq" id="faq" data-pose="faq">
+  <div><span class="eyebrow">FAQ</span><h2 data-split>Good questions</h2></div>
+  <div id="faqList"></div>
+</section>
+
+<section class="cta" id="cta" data-pose="cta">
+  <div>
+    <h2 data-split>Make it yours</h2>
+    <p class="lead">Seven days free. Cancel any time before the trial ends.</p>
+    <a class="pill-btn pink" href="#plans" id="ctaBtn">Start your free week →</a>
+  </div>
+</section>
+</main>
+<footer><img src="../assets/wbk_logo.png" alt="webook.com" /><span>Licensed by Ministry of Tourism · License no. 73105116</span><span>© 2025 Webook.com</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared/fx.js"></script>
+<script src="shared/data.js"></script>
+<script src="c-page.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="c-scene.js"></script>
+</body>
+</html>
